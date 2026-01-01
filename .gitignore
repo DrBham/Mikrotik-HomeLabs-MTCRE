@@ -1,0 +1,5 @@
+# RouterOS binary backups can hold credentials; keep them private
+*.backup
+
+# Official MikroTik outline: kept locally as a study reference, not published
+mtcre_outline_*.pdf

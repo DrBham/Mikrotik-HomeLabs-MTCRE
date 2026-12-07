@@ -4,7 +4,7 @@
 
 **Hands-on MikroTik RouterOS 7 routing labs, from static routing to multi-area OSPF, following the MTCRE course outline**
 
-![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%207.21.5-2563eb?style=flat-square)
+![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%207.23.8-2563eb?style=flat-square)
 ![GNS3](https://img.shields.io/badge/GNS3-2.2.61-0f766e?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-14%20labs%20planned-f59e0b?style=flat-square)
 
@@ -101,7 +101,7 @@ Start with LAB-01. LAB-04 and LAB-05 share one network, LAB-07 to LAB-09 build o
 | Tool | Role |
 |---|---|
 | **GNS3 2.2.61** | Topology design and node connections |
-| **MikroTik CHR, RouterOS 7.21.5** | Virtual routers |
+| **MikroTik CHR, RouterOS 7.23.8** | Virtual routers |
 | **Oracle VirtualBox** | Runs the CHR virtual machines and the host-only management network |
 | **WinBox 4** | Graphical RouterOS administration |
 | **VPCS** | Simulated client PCs for ping and traceroute |

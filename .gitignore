@@ -6,3 +6,6 @@ mtcre_outline_*.pdf
 
 # Local Claude project notes: not published
 CLAUDE.md
+
+# GNS3 project files (VM disks, large): kept outside the repo
+MTCRE-HomeLab/

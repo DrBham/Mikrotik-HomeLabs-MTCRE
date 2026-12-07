@@ -2,10 +2,10 @@
 
 **Three routers in a triangle, where the most specific route always wins and a summary route catches the rest.**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox · **Evidence:** topology and management recorded (2026-12-08); lab steps traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 1: static routes, longest prefix match, summary routes, administrative distance, route flags
 
-<!-- Add Topology.png from GNS3 after the lab run -->
+![LAB-01 GNS3 topology: CHR-R1, CHR-R2 and CHR-R3 in a triangle, one VPCS on each LAN](<Topology.png>)
 
 ## 📝 Plain summary
 
@@ -92,9 +92,14 @@ The outline was written for v6. In v7 the commands for static routes are the sam
 
 > Steps and expected results are `traced`: written from the RouterOS 7 manual, not yet run.
 
-**You need:** GNS3 with three CHR 7.21.5 routers, three VPCS, a Cloud node on the VirtualBox host-only adapter for management.
+**You need:** GNS3 with three CHR 7.23.8 routers and three VPCS. Each router's `ether1` is attached in VirtualBox to the host-only network `192.168.56.0/24` for WinBox management, so GNS3 cables start at `ether2`.
 
-1. Cable the links as in the addressing table and connect each `ether1` to the management Cloud.
+1. Cable the links as in the addressing table. On each router set the identity and the management address, and remove the default DHCP client on `ether1`:
+   `/system identity set name=CHR-R1`, `/ip address add address=192.168.56.101/24 interface=ether1`, `/ip dhcp-client remove [find interface=ether1]` (use `.102` on R2 and `.103` on R3).
+   ✅ WinBox Neighbors lists CHR-R1, CHR-R2 and CHR-R3 on `.101`–`.103` (recorded 2026-12-08, MAC addresses hidden):
+
+   ![WinBox Neighbors showing CHR-R1 to CHR-R3 on their management addresses](<WinBox - Management Neighbors.png>)
+
    ✅ `/interface print` on each router shows `ether2`–`ether4` with flag `R` (running).
 2. Apply sections 1 and 2 on all routers.
    ✅ `/ip route print` shows three `DAc` routes plus the static routes as `As`.
@@ -245,7 +250,8 @@ To be written after the lab run.
 
 | File | Content |
 |---|---|
-| `Topology.png` | GNS3 topology (after the run) |
+| `Topology.png` | GNS3 topology |
+| `WinBox - Management Neighbors.png` | Management check: the three routers in WinBox Neighbors |
 | `LAB-01-R1.rsc`, `LAB-01-R2.rsc`, `LAB-01-R3.rsc` | Router exports (after the run) |
 
 ## ⬅️ Back to index

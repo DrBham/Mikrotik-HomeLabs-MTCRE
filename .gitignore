@@ -9,3 +9,6 @@ CLAUDE.md
 
 # GNS3 project files (VM disks, large): kept outside the repo
 MTCRE-HomeLab/
+
+# Restore-point exports stay local: they hold the RouterOS system id
+before-LAB-*.rsc

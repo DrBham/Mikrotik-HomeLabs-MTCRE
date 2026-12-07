@@ -118,8 +118,6 @@ LAB-12 OSPF Single Area/
 └── LAB-12-R1.rsc    # RouterOS configuration export per router
 ```
 
-`CLAUDE.md` holds the project notes: conventions, push schedule and RouterOS 7 details to check.
-
 ## ⚠️ Limitations
 
 - **Not run yet:** every lab is a guide until its status changes to Completed. Some RouterOS 7 property names are marked "check on the router" where the manual pages did not confirm them.

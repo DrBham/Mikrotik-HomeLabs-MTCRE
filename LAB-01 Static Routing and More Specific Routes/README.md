@@ -2,7 +2,7 @@
 
 **Three routers in a triangle, where the most specific route always wins and a summary route catches the rest.**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox · **Evidence:** topology and management recorded (2026-12-08); lab steps traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox · **Evidence:** topology and routers recorded (2026-12-11); lab steps traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 1: static routes, longest prefix match, summary routes, administrative distance, route flags
 
 ![LAB-01 GNS3 topology: CHR-R1, CHR-R2 and CHR-R3 in a triangle, one VPCS on each LAN](<Topology.png>)
@@ -38,7 +38,7 @@ A router sends each packet using the route that describes the destination most e
 
 | Device | Interface | Address | Link |
 |---|---|---|---|
-| CHR-R1 | `ether1` | `192.168.56.101/24` | Management (GNS3 Cloud, host-only) |
+| CHR-R1 | `ether1` | `192.168.56.101/24` | Management (VirtualBox host-only, see LAB-00) |
 | CHR-R1 | `ether2` | `10.0.12.1/30` | to R2 |
 | CHR-R1 | `ether3` | `10.0.13.1/30` | to R3 |
 | CHR-R1 | `ether4` | `192.168.1.1/24` | LAN 1 |
@@ -90,26 +90,13 @@ The outline was written for v6. In v7 the commands for static routes are the sam
 
 ## 🚀 Rebuild and verify
 
-> Part A (prepare the routers) is `recorded`: done and captured on 2026-12-08. Part B (the lab itself) is `traced`: written from the RouterOS 7 manual, not yet run.
+> Part A (topology and routers) is `recorded`: built and captured on 2026-12-11. Part B (the lab itself) is `traced`: written from the RouterOS 7 manual, not yet run.
 
-**You need:** GNS3 2.2.61, Oracle VirtualBox, the free CHR 7.23.8 disk image, WinBox, and three VPCS nodes.
+**You need:** the three routers CHR-R1 to CHR-R3 built as in [LAB-00 — GNS3 and VirtualBox Setup](../LAB-00%20GNS3%20and%20VirtualBox%20Setup/) (VMs, GNS3 templates, management addresses `.101` to `.103`), WinBox, and three VPCS nodes on the GNS3 VM.
 
-### Part A: prepare the routers (recorded 2026-12-08)
+### Part A: topology and routers (recorded 2026-12-11)
 
-1. **Make one base VM.** In VirtualBox create a CHR VM named `Router Mikrotik` (256 MB RAM) and attach **Adapter 1** to the **Host-only Adapter** (`192.168.56.0/24`). Adapter 1 becomes `ether1`, so every router can be managed from WinBox without a GNS3 cable. Leave the other adapters to GNS3.
-
-   ![VirtualBox base VM: Adapter 1 attached to the host-only adapter](<VirtualBox - Base VM Host-only Adapter.png>)
-
-2. **Add it to GNS3 as a template.** Edit → Preferences → VirtualBox VMs → New → `Router Mikrotik`, tick **Use as a linked base VM**, then set 6 adapters, headless mode on, and **Allow GNS3 to use any configured VirtualBox adapter** off, so GNS3 keeps `ether1` on the host-only network and cables start at `ether2`.
-
-   ![GNS3 VirtualBox template: linked base VM, 6 adapters, use any adapter off](<GNS3 - CHR Template.png>)
-
-   > [!WARNING]
-   > Each router is a linked clone of the base VM. Two rules keep the clones working:
-   > - Set **Default name format** to the final node name (here `CHR-R{0}`) **before** you drag routers onto the canvas. Renaming a clone later renames its `.vbox` file but not its folder, and the project then fails to open with *Could not find a registered machine*.
-   > - Never change the base VM or delete its snapshot `GNS3 Linked Base for clones` once clones exist: their disks depend on it.
-
-3. **Build the canvas.** Drag three routers (`CHR-R1`, `CHR-R2`, `CHR-R3`) and three VPCS (`PC1`–`PC3`), then cable them as in the table below. The result is the topology image at the top of this page.
+1. **Build the canvas.** Place CHR-R1, CHR-R2, CHR-R3 and PC1 to PC3, then cable them as in the table below. The result is the topology image at the top of this page.
 
    | From | To |
    |---|---|
@@ -118,43 +105,25 @@ The outline was written for v6. In v7 the commands for static routes are the sam
    | CHR-R2 `ether3` | CHR-R3 `ether3` |
    | CHR-R1 / R2 / R3 `ether4` | PC1 / PC2 / PC3 |
 
-4. **Start the routers and find them in WinBox.** Press Start all, open WinBox → Neighbors. Each new router still has the default identity and a DHCP address from the host-only network.
+2. **Set up management** on each router as in [LAB-00 step 7](../LAB-00%20GNS3%20and%20VirtualBox%20Setup/#7-name-the-routers-and-set-their-management-address): identity `CHR-RN`, address `192.168.56.10N/24` on `ether1`, DHCP client removed.
 
-   ![WinBox Neighbors before setup: three routers named CHR with DHCP addresses](<WinBox - Neighbors Before.png>)
-
-5. **Give each router its name and management address.** Connect to each router (log in as `admin` with an empty password, then set a new password), and run:
+3. **Check the cabling from RouterOS.** On each router:
 
    ```routeros
-   # CHR-R1 (use CHR-R2 / .102 and CHR-R3 / .103 on the other routers)
-   /system identity set name=CHR-R1
-   /ip address add address=192.168.56.101/24 interface=ether1
-   /ip dhcp-client remove [find interface=ether1]
+   /ip neighbor print
    ```
 
-   The same steps in WinBox on CHR-R1: System → Identity, then IP → Addresses → New, then IP → DHCP Client → Remove.
+   ✅ Every router sees the other two on `ether1` (management) and one neighbour on each of `ether2` and `ether3`, matching the table above.
 
-   | | |
-   |---|---|
-   | ![CHR-R1 identity set to CHR-R1](<R1 - Identity.png>) | ![CHR-R1 addresses before: only the DHCP address](<R1 - Address Before.png>) |
-   | ![CHR-R1 new address 192.168.56.101/24 on ether1](<R1 - Add Management Address.png>) | ![CHR-R1 addresses after: static .101 next to the DHCP address](<R1 - Address After.png>) |
-   | ![CHR-R1 DHCP client on ether1 being removed](<R1 - Remove DHCP Client.png>) | |
+   | CHR-R1 |
+   |---|
+   | ![CHR-R1 neighbors: CHR-R2 on ether2, CHR-R3 on ether3](<R1 - Neighbor Print.png>) |
+   | **CHR-R2** |
+   | ![CHR-R2 neighbors: CHR-R1 on ether2, CHR-R3 on ether3](<R2 - Neighbor Print.png>) |
+   | **CHR-R3** |
+   | ![CHR-R3 neighbors: CHR-R1 on ether2, CHR-R2 on ether3](<R3 - Neighbor Print.png>) |
 
-   CHR-R2 and CHR-R3 get the same three steps:
-
-   | CHR-R2 | CHR-R3 |
-   |---|---|
-   | ![CHR-R2 identity](<R2 - Identity.png>) | ![CHR-R3 identity](<R3 - Identity.png>) |
-   | ![CHR-R2 addresses with static .102](<R2 - Address After.png>) | ![CHR-R3 addresses before: only the DHCP address](<R3 - Address Before.png>) |
-   | ![CHR-R2 DHCP client list empty after removal](<R2 - DHCP Client Removed.png>) | ![CHR-R3 new address 192.168.56.103/24 on ether1](<R3 - Add Management Address.png>) |
-   | | ![CHR-R3 DHCP client on ether1 being removed](<R3 - Remove DHCP Client.png>) |
-
-   Removing the DHCP client drops the WinBox session that used the DHCP address; reconnect to the `.10N` address.
-
-   ✅ WinBox Neighbors lists CHR-R1, CHR-R2 and CHR-R3 on `.101`–`.103`:
-
-   ![WinBox Neighbors after setup: CHR-R1 to CHR-R3 on their management addresses](<WinBox - Neighbors After.png>)
-
-6. **Save a restore point.** GNS3 snapshots do not work with linked VirtualBox clones, so save a backup and an export on each router. The file names carry the router name:
+4. **Save a restore point** on each router. The file names carry the router name:
 
    ```routeros
    /system backup save name=before-LAB-01-CHR-R1
@@ -169,20 +138,18 @@ The outline was written for v6. In v7 the commands for static routes are the sam
 
 ### Part B: run the lab (traced)
 
-1. Check the cabling from RouterOS.
-   ✅ `/ip neighbor print` on CHR-R1 shows CHR-R2 on `ether2` and CHR-R3 on `ether3`; `/interface print` shows `ether2`–`ether4` with flag `R` (running).
-2. Apply sections 1 and 2 on all routers.
+1. Apply sections 1 and 2 on all routers.
    ✅ `/ip route print` shows three `DAc` routes plus the static routes as `As`.
-3. From PC1: `ping 192.168.2.10` and `ping 192.168.3.10`.
+2. From PC1: `ping 192.168.2.10` and `ping 192.168.3.10`.
    ✅ Replies with `ttl=62` (two routers on the path).
-4. Apply section 3 on R1, then `/ip route print where dst-address in 192.168.0.0/16` and `trace 192.168.3.10` from PC1.
+3. Apply section 3 on R1, then `/ip route print where dst-address in 192.168.0.0/16` and `trace 192.168.3.10` from PC1.
    ✅ The `/24` route to R3 is used: second hop `10.0.13.2`.
-5. Disable the `/24` route and trace again.
+4. Disable the `/24` route and trace again.
    ✅ Traffic follows the `/16` via R2: second hop `10.0.12.2`, then R3.
-6. Apply section 4 and disable the distance-1 route.
+5. Apply section 4 and disable the distance-1 route.
    ✅ The distance-10 route becomes `As`; enable the first one again and it goes back to inactive.
 
-**Reset:** `/system reset-configuration no-defaults=yes skip-backup=yes` on a CHR, then set `ether1` management again, or load the restore point from Part A step 6 (`/system backup load name=before-LAB-01-CHR-R1.backup`, one per router).
+**Reset:** `/system reset-configuration no-defaults=yes skip-backup=yes` on a CHR, then set `ether1` management again, or load the restore point from Part A step 4 (`/system backup load name=before-LAB-01-CHR-R1.backup`, one per router).
 
 ## 🔧 Configuration
 
@@ -321,12 +288,10 @@ To be written after the lab run.
 | File | Content |
 |---|---|
 | `Topology.png` | GNS3 topology |
-| `VirtualBox - Base VM Host-only Adapter.png`, `GNS3 - CHR Template.png` | Base VM and GNS3 template settings (Part A steps 1–2) |
-| `WinBox - Neighbors Before.png`, `WinBox - Neighbors After.png` | The three routers in WinBox before and after the management setup |
-| `R1 - …`, `R2 - …`, `R3 - …` (Identity, Address, DHCP Client) | Management setup on each router (Part A step 5) |
-| `R1 - Backup & Export.png`, `R2 - …`, `R3 - …` | Restore point saved on each router (Part A step 6) |
+| `R1 - Neighbor Print.png`, `R2 - …`, `R3 - …` | `/ip neighbor print` on each router (Part A step 3) |
+| `R1 - Backup & Export.png`, `R2 - …`, `R3 - …` | Restore point saved on each router (Part A step 4) |
 | `LAB-01-R1.rsc`, `LAB-01-R2.rsc`, `LAB-01-R3.rsc` | Router exports (after the run) |
 
 ## ⬅️ Back to index
 
-[All labs](../README.md) · Next: [LAB-02 — ECMP and Gateway via Interface](../LAB-02%20ECMP%20and%20Gateway%20via%20Interface/)
+[All labs](../README.md) · Previous: [LAB-00 — GNS3 and VirtualBox Setup](../LAB-00%20GNS3%20and%20VirtualBox%20Setup/) · Next: [LAB-02 — ECMP and Gateway via Interface](../LAB-02%20ECMP%20and%20Gateway%20via%20Interface/)

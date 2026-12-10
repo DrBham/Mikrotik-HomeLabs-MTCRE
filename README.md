@@ -23,6 +23,7 @@ Every lab page stands on its own: plain summary, topology and addressing, theory
 
 | # | Lab | What it covers | Platform | Status | Evidence |
 |---|---|---|---|---|---|
+| 00 | [GNS3 and VirtualBox Setup](LAB-00%20GNS3%20and%20VirtualBox%20Setup/) | One VirtualBox VM per CHR, GNS3 templates, host-only management, VPCS on the GNS3 VM | CHR | ✅ Completed | recorded |
 | 01 | [Static Routing and More Specific Routes](LAB-01%20Static%20Routing%20and%20More%20Specific%20Routes/) | Longest prefix match, summary routes, distance, floating routes | CHR | 🟡 Planned | traced |
 | 02 | [ECMP and Gateway via Interface](LAB-02%20ECMP%20and%20Gateway%20via%20Interface/) | Equal-cost multipath, hash policy, `gateway=IP%interface` | CHR | 🟡 Planned | traced |
 | 03 | [Gateway Check and Failover](LAB-03%20Gateway%20Check%20and%20Failover/) | `check-gateway`, black holes, failover time | CHR | 🟡 Planned | traced |
@@ -89,12 +90,12 @@ LAB-04/05                          LAB-13/14
 
 ## 🚀 How to follow a lab
 
-1. Open the lab page and build the GNS3 topology in its diagram.
+1. Build the routers once with [LAB-00](LAB-00%20GNS3%20and%20VirtualBox%20Setup/), then open the lab page and build the GNS3 topology in its diagram.
 2. Apply the configuration sections in order, with Safe Mode on (`Ctrl+X` in the terminal).
 3. After each step, compare with the ✅ expected result.
 4. Save evidence: screenshots named `<DEVICE> - <what it shows>.png` and an export per router (`/export file=LAB-XX-<DEVICE>`).
 
-Start with LAB-01. LAB-04 and LAB-05 share one network, LAB-07 to LAB-09 build on each other, and LAB-13 is the base for LAB-14.
+Start with LAB-00, then LAB-01. LAB-04 and LAB-05 share one network, LAB-07 to LAB-09 build on each other, and LAB-13 is the base for LAB-14.
 
 ## 🧰 Lab environment
 

@@ -20,19 +20,7 @@ A router sends each packet using the route that describes the destination most e
 
 ## 🗺️ Topology
 
-```text
-                 PC2 192.168.2.10
-                       |
-                    ether4
-                   CHR-R2
-            ether2 /      \ ether3
-      10.0.12.0/30          10.0.23.0/30
-            ether2/          \ether3
-     CHR-R1 ------------------- CHR-R3
-      ether4  ether3  10.0.13.0/30  ether2  ether4
-        |                                   |
-  PC1 192.168.1.10                   PC3 192.168.3.10
-```
+![LAB-01 GNS3 topology: CHR-R1, CHR-R2 and CHR-R3 in a triangle, one VPCS on each LAN](<Topology.png>)
 
 ### Addressing
 

@@ -2,7 +2,7 @@
 
 **Three routers in a triangle, where the most specific route always wins and a summary route catches the rest.**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox · **Evidence:** topology and routers recorded (2026-12-11); lab steps traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Completed · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox 4 · **Evidence:** recorded (2026-12-11): every step below was run and captured
 **Skills:** MTCRE Module 1: static routes, longest prefix match, summary routes, administrative distance, route flags
 
 ![LAB-01 GNS3 topology: CHR-R1, CHR-R2 and CHR-R3 in a triangle, one VPCS on each LAN](<Topology.png>)
@@ -11,12 +11,12 @@
 
 A router sends each packet using the route that describes the destination most exactly. This lab builds three routers joined in a triangle, gives router R1 a broad "summary" route and a narrow "specific" route to the same office, and shows that the narrow one is used until it is removed. It then adds a backup route with a worse distance and shows when that backup takes over.
 
-| Part | What is done | Expected result |
+| Stage | What is done | Recorded result |
 |---|---|---|
-| A | Address the triangle and the three LANs | Every router sees its own networks as connected routes |
-| B | Static routes so all LANs reach each other | PC1, PC2, PC3 ping each other |
-| C | Summary `/16` and specific `/24` to the same LAN | Traffic uses the `/24`; the `/16` only catches what the `/24` does not cover |
-| D | Same destination, two distances | Distance 1 is active; distance 10 waits and takes over when the first is disabled |
+| Addresses | Address the triangle and the three LANs | Every router sees its own networks as connected routes |
+| Static routes | Routes so all LANs reach each other | PC1, PC2, PC3 ping each other, `ttl=62` |
+| Summary vs specific | Summary `/16` and specific `/24` to the same LAN | Traffic uses the `/24`; with the `/24` disabled, the `/16` sends it via R2 |
+| Distance | Same destination, distance 1 and distance 10 | Distance 1 is active; distance 10 takes over only while the first is disabled |
 
 ## 🗺️ Topology
 
@@ -84,13 +84,15 @@ When several routes cover a destination, the router uses the one with the **long
 | `X` | Disabled |
 | `+` | One of several ECMP routes |
 
+WinBox 4 shows the same flags in capitals in the first column: `DAC` for a connected route, `AS` for an active static route, `S` for a static route that is valid but not used, `XS` for a disabled static route.
+
 ### RouterOS v6 versus v7
 
 The outline was written for v6. In v7 the commands for static routes are the same, but `/ip route print` shows the routing table with more columns and the flag `H` for hardware-offloaded routes. Use `/ip route print detail` to see distance, scope and target-scope.
 
 ## 🚀 Rebuild and verify
 
-> Part A (topology and routers) is `recorded`: built and captured on 2026-12-11. Part B (the lab itself) is `traced`: written from the RouterOS 7 manual, not yet run.
+> Every step on this page was run on 2026-12-11 and captured in the screenshots shown (`recorded`). The steps use WinBox; the same settings as RouterOS commands are in [Configuration](#-configuration).
 
 **You need:** the three routers CHR-R1 to CHR-R3 built as in [LAB-00 — GNS3 and VirtualBox Setup](../LAB-00%20GNS3%20and%20VirtualBox%20Setup/) (VMs, GNS3 templates, management addresses `.101` to `.103`), WinBox, and three VPCS nodes on the GNS3 VM.
 
@@ -136,22 +138,159 @@ The outline was written for v6. In v7 the commands for static routes are the sam
 
    To go back to this point later: `/system backup load name=before-LAB-01-CHR-R1.backup`.
 
-### Part B: run the lab (traced)
+### Part B: run the lab (recorded 2026-12-11)
 
-1. Apply sections 1 and 2 on all routers.
-   ✅ `/ip route print` shows three `DAc` routes plus the static routes as `As`.
-2. From PC1: `ping 192.168.2.10` and `ping 192.168.3.10`.
-   ✅ Replies with `ttl=62` (two routers on the path).
-3. Apply section 3 on R1, then `/ip route print where dst-address in 192.168.0.0/16` and `trace 192.168.3.10` from PC1.
-   ✅ The `/24` route to R3 is used: second hop `10.0.13.2`.
-4. Disable the `/24` route and trace again.
-   ✅ Traffic follows the `/16` via R2: second hop `10.0.12.2`, then R3.
-5. Apply section 4 and disable the distance-1 route.
-   ✅ The distance-10 route becomes `As`; enable the first one again and it goes back to inactive.
+1. **Add the link and LAN addresses.** On each router open IP → Addresses → **New**, fill in Address, Interface and Comment, then **OK**. Use the [Addressing](#addressing) table.
+
+   | Router | Address | Interface | Comment |
+   |---|---|---|---|
+   | CHR-R1 | `10.0.12.1/30`, `10.0.13.1/30`, `192.168.1.1/24` | `ether2`, `ether3`, `ether4` | `to-R2`, `to-R3`, `LAN1` |
+   | CHR-R2 | `10.0.12.2/30`, `10.0.23.1/30`, `192.168.2.1/24` | `ether2`, `ether3`, `ether4` | `to-R1`, `to-R3`, `LAN2` |
+   | CHR-R3 | `10.0.13.2/30`, `10.0.23.2/30`, `192.168.3.1/24` | `ether2`, `ether3`, `ether4` | `to-R1`, `to-R2`, `LAN3` |
+
+   | Before (only the management address) | New address |
+   |---|---|
+   | ![CHR-R1 addresses before: only 192.168.56.101/24](<R1 - Addresses Before.png>) | ![CHR-R1 new address 10.0.12.1/30 on ether2, comment to-R2](<R1 - New Address.png>) |
+   | ![CHR-R2 addresses before: only 192.168.56.102/24](<R2 - Addresses Before.png>) | ![CHR-R2 new address 10.0.12.2/30 on ether2, comment to-R1](<R2 - New Address.png>) |
+   | ![CHR-R3 addresses before: only 192.168.56.103/24](<R3 - Addresses Before.png>) | |
+
+   ✅ Each router now has four addresses:
+
+   | CHR-R1 | CHR-R2 | CHR-R3 |
+   |---|---|---|
+   | ![CHR-R1 addresses after: to-R2, to-R3, LAN1, MGMT](<R1 - Addresses After.png>) | ![CHR-R2 addresses after: to-R1, to-R3, LAN2, MGMT](<R2 - Addresses After.png>) | ![CHR-R3 addresses after: to-R1, to-R2, LAN3, MGMT](<R3 - Addresses After.png>) |
+
+2. **Check the connected routes.** Open IP → Routes on each router.
+
+   ✅ Four `DAC` routes per router, distance `0`: the management network, the two links and the LAN.
+
+   | CHR-R1 |
+   |---|
+   | ![CHR-R1 routes: four DAC routes](<R1 - Connected Routes.png>) |
+   | **CHR-R2** |
+   | ![CHR-R2 routes: four DAC routes](<R2 - Connected Routes.png>) |
+   | **CHR-R3** |
+   | ![CHR-R3 routes: four DAC routes](<R3 - Connected Routes.png>) |
+
+3. **Give the PCs their addresses.** In each VPCS console:
+
+   ```text
+   PC1> ip 192.168.1.10/24 192.168.1.1
+   PC2> ip 192.168.2.10/24 192.168.2.1
+   PC3> ip 192.168.3.10/24 192.168.3.1
+   ```
+
+   | PC1 | PC2 | PC3 |
+   |---|---|---|
+   | ![PC1 show ip: 192.168.1.10/24, gateway 192.168.1.1](<PC1 - IP.png>) | ![PC2 show ip: 192.168.2.10/24, gateway 192.168.2.1](<PC2 - IP.png>) | ![PC3 show ip: 192.168.3.10/24, gateway 192.168.3.1](<PC3 - IP.png>) |
+
+   ✅ Before any static route, each PC reaches its own gateway, but another LAN fails with *Destination network unreachable*: the router has no route to it yet.
+
+   | PC1 | PC2 |
+   |---|---|
+   | ![PC1 pings 192.168.1.1 fine; 192.168.3.10 gets Destination network unreachable](<PC1 - Ping Before Routes.png>) | ![PC2 pings 192.168.2.1 fine; 192.168.1.10 gets Destination network unreachable](<PC2 - Ping Before Routes.png>) |
+
+4. **Add the static routes.** On each router open IP → Routes → **New**, fill in Dst. Address, Gateway and Comment, then **OK**. Leave Distance empty (default `1`).
+
+   | Router | Dst. Address | Gateway | Comment |
+   |---|---|---|---|
+   | CHR-R1 | `192.168.2.0/24` | `10.0.12.2` | `LAN2-via-R2` |
+   | CHR-R1 | `192.168.3.0/24` | `10.0.13.2` | `LAN3-via-R3` |
+   | CHR-R2 | `192.168.1.0/24` | `10.0.12.1` | `LAN1-via-R1` |
+   | CHR-R2 | `192.168.3.0/24` | `10.0.23.2` | `LAN3-via-R3` |
+   | CHR-R3 | `192.168.1.0/24` | `10.0.13.1` | `LAN1-via-R1` |
+   | CHR-R3 | `192.168.2.0/24` | `10.0.23.1` | `LAN2-via-R2` |
+
+   The route `LAN2-via-R2` on CHR-R1, opened again after **OK**. The green labels at the bottom say it is active and static; Distance `1`, Scope `30` and Target Scope `10` are the defaults:
+
+   ![CHR-R1 route 192.168.2.0/24 via 10.0.12.2, comment LAN2-via-R2, status ACTIVE STATIC](<R1 - New Route.png>)
+
+   ✅ Two `AS` routes per router, distance `1`:
+
+   | CHR-R1 |
+   |---|
+   | ![CHR-R1 routes: LAN2-via-R2 and LAN3-via-R3 active static](<R1 - Static Routes.png>) |
+   | **CHR-R2** |
+   | ![CHR-R2 routes: LAN1-via-R1 and LAN3-via-R3 active static](<R2 - Static Routes.png>) |
+   | **CHR-R3** |
+   | ![CHR-R3 routes: LAN1-via-R1 and LAN2-via-R2 active static](<R3 - Static Routes.png>) |
+
+5. **Test end to end.** Ping each other PC from every PC, then trace from PC1 to PC3.
+
+   ✅ Every ping replies with `ttl=62`: the PC sends 64, and each of the two routers on the path lowers it by one.
+
+   | PC1 | PC2 | PC3 |
+   |---|---|---|
+   | ![PC1 pings PC2 and PC3, ttl=62](<PC1 - Ping PC2 and PC3.png>) | ![PC2 pings PC1 and PC3, ttl=62](<PC2 - Ping PC1 and PC3.png>) | ![PC3 pings PC1 and PC2, ttl=62](<PC3 - Ping PC1 and PC2.png>) |
+
+   ✅ `trace 192.168.3.10` goes `192.168.1.1` (R1) → `10.0.13.2` (R3) → PC3, the direct link:
+
+   ![PC1 trace to 192.168.3.10: 192.168.1.1, 10.0.13.2, 192.168.3.10](<PC1 - Trace via R3.png>)
+
+   > [!NOTE]
+   > The last hop shows `ICMP type:3, code:3, Destination port unreachable`. That is normal: VPCS traces with UDP to an unused port, and PC3 answers "port unreachable" when the packet arrives. That answer is how the trace knows it reached the end. `trace 192.168.3.10 -P 1` traces with ICMP instead.
+
+6. **Add a summary route on CHR-R1.** IP → Routes → **New**: Dst. Address `192.168.0.0/16`, Gateway `10.0.12.2`, Comment `SUMMARY-via-R2`. The `/16` covers all three LANs and points to R2.
+
+   | New route | Routes after |
+   |---|---|
+   | ![CHR-R1 new route 192.168.0.0/16 via 10.0.12.2, comment SUMMARY-via-R2](<R1 - New Summary Route.png>) | ![CHR-R1 routes: SUMMARY-via-R2 /16 and LAN3-via-R3 /24 both active](<R1 - Summary and Specific Routes.png>) |
+
+   ✅ Both routes are active, and the trace to PC3 still goes through R3 (`10.0.13.2`): the `/24` is more specific than the `/16`, so it wins.
+
+   ![PC1 trace with the summary route present: still 192.168.1.1, 10.0.13.2, PC3](<PC1 - Trace with Summary.png>)
+
+7. **Disable the specific route.** Select `LAN3-via-R3` and click **Disable**.
+
+   ✅ The route shows `XS`. The trace now goes `192.168.1.1` → `10.0.12.2` (R2) → `10.0.13.2` → PC3: the `/16` sends the packet to R2, and R2 uses its own `/24` to R3.
+
+   | Routes | Trace |
+   |---|---|
+   | ![CHR-R1 routes: LAN3-via-R3 disabled (XS), summary still active](<R1 - Specific Route Disabled.png>) | ![PC1 trace via the summary: 192.168.1.1, 10.0.12.2, 10.0.13.2, PC3](<PC1 - Trace via Summary.png>) |
+
+   Hop 3 shows `10.0.13.2`, not `10.0.23.2`. R3 answers from the address of the interface it uses to send its reply back to LAN 1, which is its direct link to R1. The packet went R1 → R2 → R3, but the reply goes R3 → R1: the path is **asymmetric**.
+
+   Select `LAN3-via-R3` and click **Enable** before the next step.
+
+8. **Add a backup route with a higher distance.** IP → Routes → **New**: Dst. Address `192.168.3.0/24`, Gateway `10.0.12.2`, **Distance `10`**, Comment `LAN3-backup-via-R2`.
+
+   | New route | Routes after |
+   |---|---|
+   | ![CHR-R1 new route 192.168.3.0/24 via 10.0.12.2, distance 10, comment LAN3-backup-via-R2](<R1 - New Backup Route.png>) | ![CHR-R1 routes: LAN3-backup-via-R2 shows S (inactive), LAN3-via-R3 shows AS](<R1 - Backup Route Inactive.png>) |
+
+   ✅ The backup shows only `S`: same prefix as `LAN3-via-R3`, but distance 10 loses to distance 1, so it waits.
+
+9. **Disable the main route.** Select `LAN3-via-R3` and click **Disable**.
+
+   ✅ The backup becomes `AS` and the trace goes through R2 (`10.0.12.2`). It is the backup `/24` that is used here, not the summary: both point to R2, but the `/24` is more specific.
+
+   | Routes | Trace |
+   |---|---|
+   | ![CHR-R1 routes: LAN3-via-R3 disabled, LAN3-backup-via-R2 now AS](<R1 - Backup Route Active.png>) | ![PC1 trace via the backup: 192.168.1.1, 10.0.12.2, 10.0.13.2, PC3](<PC1 - Trace via Backup.png>) |
+
+10. **Enable the main route again.**
+
+    ✅ `LAN3-via-R3` is `AS` again and the backup drops back to `S`, with no change to the backup itself:
+
+    ![CHR-R1 routes: LAN3-via-R3 active again, LAN3-backup-via-R2 back to S](<R1 - Main Route Restored.png>)
+
+11. **Export each router.** In New Terminal:
+
+    ```routeros
+    /export file=LAB-01-CHR-R1
+    ```
+
+    | CHR-R1 | CHR-R2 | CHR-R3 |
+    |---|---|---|
+    | ![CHR-R1 export LAB-01-CHR-R1](<R1 - Export.png>) | ![CHR-R2 export LAB-01-CHR-R2](<R2 - Export.png>) | ![CHR-R3 export LAB-01-CHR-R3](<R3 - Export.png>) |
+
+    Copy the `.rsc` files out with WinBox → Files (drag them to a folder). The exports are in this folder, with the `system id` line replaced by `<SYSTEM_ID>`.
 
 **Reset:** `/system reset-configuration no-defaults=yes skip-backup=yes` on a CHR, then set `ether1` management again, or load the restore point from Part A step 4 (`/system backup load name=before-LAB-01-CHR-R1.backup`, one per router).
 
 ## 🔧 Configuration
+
+The same settings as RouterOS commands, for readers who prefer the terminal. The run on this page used WinBox and the VPCS `trace`; the saved exports are in [Files](#-files).
 
 ### 1. Identity and addresses
 
@@ -235,18 +374,21 @@ Return traffic from R3 to LAN 1 still uses R3's own route to R1, so the path is 
 /ip route enable [find comment=LAN3-via-R3]
 ```
 
-Expected: with both enabled, only `LAN3-via-R3` has flag `A`. With it disabled, `LAN3-backup-via-R2` becomes active.
+With both enabled, only `LAN3-via-R3` has flag `A`. With it disabled, `LAN3-backup-via-R2` becomes active (recorded in Part B steps 8 to 10).
 
 ## 📊 Results
 
-To be filled after the lab run. Expected values are listed so the run can be compared against them.
+Recorded on 2026-12-11 (Part B screenshots).
 
 | Test | Expected | Recorded |
 |---|---|---|
-| PC1 → PC3 with all routes | Replies, path R1 → R3 | pending |
-| PC1 trace to PC3, `/24` enabled | Hop 2 `10.0.13.2` | pending |
-| PC1 trace to PC3, `/24` disabled | Hop 2 `10.0.12.2` (via `/16`) | pending |
-| Distance-1 route disabled | Distance-10 route becomes `A` | pending |
+| Ping between any two PCs, all routes | Replies | ✅ Replies on all 6 pairs, `ttl=62` |
+| PC1 trace to PC3, `/24` enabled | Hop 2 `10.0.13.2` | ✅ `192.168.1.1` → `10.0.13.2` → PC3 |
+| Same, with the `/16` summary added | Still via R3 | ✅ Unchanged: longest prefix wins |
+| PC1 trace to PC3, `/24` disabled | Hop 2 `10.0.12.2` (via `/16`) | ✅ `192.168.1.1` → `10.0.12.2` → `10.0.13.2` → PC3 |
+| Backup `/24` distance 10 added | Inactive | ✅ Flag `S`, not `AS` |
+| Distance-1 route disabled | Distance-10 route becomes active | ✅ Backup `AS`, trace hop 2 `10.0.12.2` |
+| Distance-1 route enabled again | Backup inactive again | ✅ Backup back to `S` |
 
 ## 🛠️ Troubleshooting
 
@@ -264,7 +406,11 @@ To be filled after the lab run. Expected values are listed so the run can be com
 
 ## 💡 Lessons learned
 
-To be written after the lab run.
+- Prefix length beats distance. Adding a `/16` with distance 1 did not move traffic for `192.168.3.10`, because the `/24` covers it more exactly.
+- Distance only compares routes with the same prefix. The backup `/24` with distance 10 sat as `S` until the distance-1 `/24` was disabled, then took over at once and stepped back when it returned.
+- Traceroute shows the reply path too. While traffic went R1 → R2 → R3, hop 3 still showed R3's address on the R1 link, because R3 sends its replies straight back to R1. One trace can reveal asymmetric routing.
+- VPCS `trace` ends with *Destination port unreachable*. That message is the sign of success, not an error.
+- A *Destination network unreachable* from the gateway means the router has no route. Checking that before adding routes gives a clean before/after.
 
 ## 📖 Glossary
 
@@ -290,7 +436,15 @@ To be written after the lab run.
 | `Topology.png` | GNS3 topology |
 | `R1 - Neighbor Print.png`, `R2 - …`, `R3 - …` | `/ip neighbor print` on each router (Part A step 3) |
 | `R1 - Backup & Export.png`, `R2 - …`, `R3 - …` | Restore point saved on each router (Part A step 4) |
-| `LAB-01-R1.rsc`, `LAB-01-R2.rsc`, `LAB-01-R3.rsc` | Router exports (after the run) |
+| `R1 - Addresses Before.png` … `R3 - Addresses After.png`, `R1 - New Address.png`, `R2 - New Address.png` | Link and LAN addresses (Part B step 1) |
+| `R1 - Connected Routes.png`, `R2 - …`, `R3 - …` | Connected routes (step 2) |
+| `PC1 - IP.png` … `PC3 - IP.png`, `PC1 - Ping Before Routes.png`, `PC2 - Ping Before Routes.png` | PC addresses and the failed ping before routes (step 3) |
+| `R1 - New Route.png`, `R1 - Static Routes.png`, `R2 - …`, `R3 - …` | Static routes (step 4) |
+| `PC1 - Ping PC2 and PC3.png`, `PC2 - …`, `PC3 - …`, `PC1 - Trace via R3.png` | End-to-end test (step 5) |
+| `R1 - New Summary Route.png`, `R1 - Summary and Specific Routes.png`, `PC1 - Trace with Summary.png`, `R1 - Specific Route Disabled.png`, `PC1 - Trace via Summary.png` | Summary versus specific route (steps 6 and 7) |
+| `R1 - New Backup Route.png`, `R1 - Backup Route Inactive.png`, `R1 - Backup Route Active.png`, `PC1 - Trace via Backup.png`, `R1 - Main Route Restored.png` | Backup route with distance 10 (steps 8 to 10) |
+| `R1 - Export.png`, `R2 - …`, `R3 - …` | Exports (step 11) |
+| `LAB-01-CHR-R1.rsc`, `LAB-01-CHR-R2.rsc`, `LAB-01-CHR-R3.rsc` | Final configuration of each router, `system id` hidden |
 
 ## ⬅️ Back to index
 

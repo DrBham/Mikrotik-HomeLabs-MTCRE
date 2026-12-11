@@ -47,9 +47,16 @@ t["drawings"] = [d for d in t["drawings"]
 
 p["project_id"] = str(uuid.uuid4())
 p["name"] = a.lab
+# New ids for every node, link and note: the GNS3 server keys nodes by id across projects,
+# so a copy that reuses the working project's ids fails with "nio not found".
+old = [n["node_id"] for n in t["nodes"]] + [l["link_id"] for l in t["links"]] + [d["drawing_id"] for d in t["drawings"]]
+s = json.dumps(p, indent=4)
+for i in old:
+    s = s.replace(i, str(uuid.uuid4()))
 out = ROOT / a.lab / f"{a.lab}.gns3"
 out.parent.mkdir(exist_ok=True)
-out.write_text(json.dumps(p, indent=4), encoding="utf-8")
+out.write_text(s, encoding="utf-8")
+p = json.loads(s); t = p["topology"]; keep = {n["node_id"] for n in t["nodes"]}
 
 # self-check: every link endpoint is a kept node
 assert all(e["node_id"] in keep for l in t["links"] for e in l["nodes"])

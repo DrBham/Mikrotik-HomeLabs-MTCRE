@@ -5,7 +5,7 @@
     "drawing_grid_size": 25,
     "grid_size": 75,
     "name": "LAB-01",
-    "project_id": "14215d04-c37d-45c9-8088-f0ed45c65248",
+    "project_id": "4f81baf3-f757-4e19-b936-0ab32ad00f16",
     "revision": 9,
     "scene_height": 1000,
     "scene_width": 2000,
@@ -18,7 +18,7 @@
         "computes": [],
         "drawings": [
             {
-                "drawing_id": "1a5bda36-990b-4f9d-a7a7-d66f225d6cf3",
+                "drawing_id": "87ec0174-e88c-45a7-96ad-49583ea63ce3",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"222\" height=\"26\"><text font-family=\"Arial\" font-size=\"12.0\" font-weight=\"bold\" fill=\"#ffffff\" fill-opacity=\"1.0\">TRIANGLE: LAB-01 / 02 / 03 </text></svg>",
@@ -27,7 +27,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "3e0f7968-0259-4d76-b2eb-aafaf1a1287b",
+                "drawing_id": "6c7e8d84-4c4b-4a56-bf3a-2b57293154e1",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"514\" height=\"539\"><rect width=\"514\" height=\"539\" fill=\"#ed95ff\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#000000\" /></svg>",
@@ -36,7 +36,7 @@
                 "z": 0
             },
             {
-                "drawing_id": "c92d2d1d-3a0a-4c42-b487-fe2215ff76f1",
+                "drawing_id": "fc83044e-1f0a-4acb-94a0-635b06c63606",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"83\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ff0000\" fill-opacity=\"1.0\">10.0.12.0/30 </text></svg>",
@@ -45,7 +45,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "e1777b49-02ea-4186-a676-a228bac4cc39",
+                "drawing_id": "79cb38fc-b15b-4f04-a66c-1e2a70193702",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"83\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ff0000\" fill-opacity=\"1.0\">10.0.13.0/30 </text></svg>",
@@ -54,7 +54,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "233a4700-2adf-4a5a-8ac6-2feb264aaafd",
+                "drawing_id": "21de5fc1-4209-46d0-bbf1-da0290752aca",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"83\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ff0000\" fill-opacity=\"1.0\">10.0.23.0/30 </text></svg>",
@@ -63,7 +63,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "4ae76ae2-ada8-4785-92fb-d4ed7d95ea74",
+                "drawing_id": "fee8056c-4729-43f7-8548-989a9c98fde1",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"98\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#55007f\" fill-opacity=\"1.0\">192.168.1.0/24 </text></svg>",
@@ -72,7 +72,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "c8651721-6ae5-4cfb-a272-dab03acf3bae",
+                "drawing_id": "f6c57b0b-729c-4636-a35b-180d6e94c039",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"98\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#55007f\" fill-opacity=\"1.0\">192.168.2.0/24 </text></svg>",
@@ -81,7 +81,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "9af02bdb-f04c-4ace-907d-1af2443cd7e7",
+                "drawing_id": "e66e6c02-650a-4309-a226-66d212ea9a8c",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"98\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#55007f\" fill-opacity=\"1.0\">192.168.3.0/24 </text></svg>",
@@ -90,7 +90,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "f664d20f-d9cb-4ab8-a059-eb8d2ab9b6ef",
+                "drawing_id": "4bff860d-d18f-417c-8ab4-55487e8d0bd9",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"72\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ffff7f\" fill-opacity=\"1.0\">mgmt .101</text></svg>",
@@ -99,7 +99,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "485233a6-0264-40ac-a469-5f2ff407cdc7",
+                "drawing_id": "b643ae1a-1df4-4b7c-8ebe-c3c1ddfd27b2",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"72\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ffff7f\" fill-opacity=\"1.0\">mgmt .102</text></svg>",
@@ -108,7 +108,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "61ffe4dd-e980-4268-a15e-3b45646d2ef9",
+                "drawing_id": "b8e8fd19-22e6-4676-9a76-6fb5a64a84ba",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"72\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ffff7f\" fill-opacity=\"1.0\">mgmt .103</text></svg>",
@@ -120,7 +120,7 @@
         "links": [
             {
                 "filters": {},
-                "link_id": "d14c7187-2835-4955-b95b-2584bc33a053",
+                "link_id": "2fd4fc2c-cf79-4cf8-aa1d-8aba7cf5ef08",
                 "link_style": {
                     "color": "#000000",
                     "type": 1,
@@ -136,7 +136,7 @@
                             "x": 58,
                             "y": 52
                         },
-                        "node_id": "a0abc162-30e4-4c30-8d53-2ac57e2d2082",
+                        "node_id": "a67c4c5a-ec24-44c9-a3e4-a2723133ed60",
                         "port_number": 0
                     },
                     {
@@ -148,7 +148,7 @@
                             "x": -48,
                             "y": -22
                         },
-                        "node_id": "580d8eab-aae9-46ab-9bcd-1f2a2efb283e",
+                        "node_id": "db3dc7e1-88e1-4279-a5fb-7426ab16d5ba",
                         "port_number": 0
                     }
                 ],
@@ -156,7 +156,7 @@
             },
             {
                 "filters": {},
-                "link_id": "2eac8725-e282-4684-8e51-b3e902377ef6",
+                "link_id": "3bd38994-dd53-4415-bfe3-a43675cdbdf9",
                 "link_style": {
                     "color": "#000000",
                     "type": 1,
@@ -172,7 +172,7 @@
                             "x": -43,
                             "y": 26
                         },
-                        "node_id": "a0abc162-30e4-4c30-8d53-2ac57e2d2082",
+                        "node_id": "a67c4c5a-ec24-44c9-a3e4-a2723133ed60",
                         "port_number": 0
                     },
                     {
@@ -184,7 +184,7 @@
                             "x": 14,
                             "y": -44
                         },
-                        "node_id": "56d9b88e-bea0-4785-8d89-956c472789e5",
+                        "node_id": "27757d6e-c4fd-4b5f-9c6a-b6604bd825e8",
                         "port_number": 0
                     }
                 ],
@@ -192,7 +192,7 @@
             },
             {
                 "filters": {},
-                "link_id": "e2899b1a-8c14-4d55-8a9a-31b430dc940b",
+                "link_id": "f9d51479-4699-4b54-a1ff-d3392d6296fb",
                 "link_style": {
                     "color": "#000000",
                     "type": 1,
@@ -208,7 +208,7 @@
                             "x": 72,
                             "y": 22
                         },
-                        "node_id": "56d9b88e-bea0-4785-8d89-956c472789e5",
+                        "node_id": "27757d6e-c4fd-4b5f-9c6a-b6604bd825e8",
                         "port_number": 0
                     },
                     {
@@ -220,7 +220,7 @@
                             "x": -53,
                             "y": 27
                         },
-                        "node_id": "580d8eab-aae9-46ab-9bcd-1f2a2efb283e",
+                        "node_id": "db3dc7e1-88e1-4279-a5fb-7426ab16d5ba",
                         "port_number": 0
                     }
                 ],
@@ -228,7 +228,7 @@
             },
             {
                 "filters": {},
-                "link_id": "25ad46c0-7a35-49f3-908d-44b24e3ec76c",
+                "link_id": "e00e8192-fe5c-4ef1-b1cf-3f1bf30df477",
                 "link_style": {
                     "color": "#000000",
                     "type": 1,
@@ -244,7 +244,7 @@
                             "x": 34,
                             "y": 69
                         },
-                        "node_id": "6f9b37bf-4e8d-46a0-ace3-c6eab4c08a5f",
+                        "node_id": "7451039b-3943-4dff-af1a-a695e7e43601",
                         "port_number": 0
                     },
                     {
@@ -256,7 +256,7 @@
                             "x": 9,
                             "y": -41
                         },
-                        "node_id": "a0abc162-30e4-4c30-8d53-2ac57e2d2082",
+                        "node_id": "a67c4c5a-ec24-44c9-a3e4-a2723133ed60",
                         "port_number": 0
                     }
                 ],
@@ -264,7 +264,7 @@
             },
             {
                 "filters": {},
-                "link_id": "68c33d32-c798-47f3-93d7-aebd652f84ac",
+                "link_id": "502b4882-6884-4292-b96f-b62dfce516d6",
                 "link_style": {
                     "color": "#000000",
                     "type": 1,
@@ -280,7 +280,7 @@
                             "x": 30,
                             "y": 61
                         },
-                        "node_id": "580d8eab-aae9-46ab-9bcd-1f2a2efb283e",
+                        "node_id": "db3dc7e1-88e1-4279-a5fb-7426ab16d5ba",
                         "port_number": 0
                     },
                     {
@@ -292,7 +292,7 @@
                             "x": 34,
                             "y": -10
                         },
-                        "node_id": "45addf5a-3eee-4cf4-b7b1-b6a713427e18",
+                        "node_id": "4d72c1be-093f-4093-9a30-d46ce6caa761",
                         "port_number": 0
                     }
                 ],
@@ -300,7 +300,7 @@
             },
             {
                 "filters": {},
-                "link_id": "5c846c01-623d-45a5-a74b-e353208738bc",
+                "link_id": "073ca159-1c60-40f2-8f5e-7e48cc5805bf",
                 "link_style": {
                     "color": "#000000",
                     "type": 1,
@@ -316,7 +316,7 @@
                             "x": 33,
                             "y": 61
                         },
-                        "node_id": "56d9b88e-bea0-4785-8d89-956c472789e5",
+                        "node_id": "27757d6e-c4fd-4b5f-9c6a-b6604bd825e8",
                         "port_number": 0
                     },
                     {
@@ -328,7 +328,7 @@
                             "x": 32,
                             "y": -10
                         },
-                        "node_id": "d61652c9-84be-43ea-8eb5-7e7aae989639",
+                        "node_id": "97474158-7ca8-4529-82cf-2ecdf54d7d35",
                         "port_number": 0
                     }
                 ],
@@ -353,7 +353,7 @@
                 },
                 "locked": false,
                 "name": "CHR-R1",
-                "node_id": "a0abc162-30e4-4c30-8d53-2ac57e2d2082",
+                "node_id": "a67c4c5a-ec24-44c9-a3e4-a2723133ed60",
                 "node_type": "virtualbox",
                 "port_name_format": "ether{port1}",
                 "port_segment_size": 0,
@@ -392,7 +392,7 @@
                 },
                 "locked": false,
                 "name": "CHR-R2",
-                "node_id": "580d8eab-aae9-46ab-9bcd-1f2a2efb283e",
+                "node_id": "db3dc7e1-88e1-4279-a5fb-7426ab16d5ba",
                 "node_type": "virtualbox",
                 "port_name_format": "ether{port1}",
                 "port_segment_size": 0,
@@ -431,7 +431,7 @@
                 },
                 "locked": false,
                 "name": "CHR-R3",
-                "node_id": "56d9b88e-bea0-4785-8d89-956c472789e5",
+                "node_id": "27757d6e-c4fd-4b5f-9c6a-b6604bd825e8",
                 "node_type": "virtualbox",
                 "port_name_format": "ether{port1}",
                 "port_segment_size": 0,
@@ -470,7 +470,7 @@
                 },
                 "locked": false,
                 "name": "PC1",
-                "node_id": "6f9b37bf-4e8d-46a0-ace3-c6eab4c08a5f",
+                "node_id": "7451039b-3943-4dff-af1a-a695e7e43601",
                 "node_type": "vpcs",
                 "port_name_format": "Ethernet{0}",
                 "port_segment_size": 0,
@@ -499,7 +499,7 @@
                 },
                 "locked": false,
                 "name": "PC2",
-                "node_id": "45addf5a-3eee-4cf4-b7b1-b6a713427e18",
+                "node_id": "4d72c1be-093f-4093-9a30-d46ce6caa761",
                 "node_type": "vpcs",
                 "port_name_format": "Ethernet{0}",
                 "port_segment_size": 0,
@@ -528,7 +528,7 @@
                 },
                 "locked": false,
                 "name": "PC3",
-                "node_id": "d61652c9-84be-43ea-8eb5-7e7aae989639",
+                "node_id": "97474158-7ca8-4529-82cf-2ecdf54d7d35",
                 "node_type": "vpcs",
                 "port_name_format": "Ethernet{0}",
                 "port_segment_size": 0,

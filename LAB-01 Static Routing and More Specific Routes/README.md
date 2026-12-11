@@ -38,6 +38,8 @@ A router sends each packet using the route that describes the destination most e
 | CHR-R3 | `ether4` | `192.168.3.1/24` | LAN 3 |
 | PC1 / PC2 / PC3 | Ethernet | `192.168.1.10/24`, `192.168.2.10/24`, `192.168.3.10/24` | Gateway `.1` of each LAN |
 
+**Why 12, 13, then 23?** The third number of each link subnet names the two routers at its ends: `10.0.12.0/30` joins R1 and R2, `10.0.13.0/30` joins R1 and R3, `10.0.23.0/30` joins R2 and R3. The lower-numbered router takes `.1` and the other takes `.2`. So `10.0.23.1` reads as "R2, on its link to R3" without looking anything up. Any unique, non-overlapping subnets would work just as well; this numbering only makes routing tables easier to read.
+
 The same triangle is reused in LAB-02 and LAB-03.
 
 ## 📚 Theory

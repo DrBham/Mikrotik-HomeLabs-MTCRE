@@ -4,8 +4,8 @@
     "auto_start": false,
     "drawing_grid_size": 25,
     "grid_size": 75,
-    "name": "MTCRE-HomeLab",
-    "project_id": "ee2014e3-892c-4af0-ab24-9f53215871b4",
+    "name": "LAB-01",
+    "project_id": "14215d04-c37d-45c9-8088-f0ed45c65248",
     "revision": 9,
     "scene_height": 1000,
     "scene_width": 2000,
@@ -114,15 +114,6 @@
                 "svg": "<svg width=\"72\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ffff7f\" fill-opacity=\"1.0\">mgmt .103</text></svg>",
                 "x": -528,
                 "y": 2,
-                "z": 2
-            },
-            {
-                "drawing_id": "8c0256a4-18c8-45d1-9c34-e944fad55962",
-                "locked": false,
-                "rotation": 0,
-                "svg": "<svg width=\"57\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#00aaff\" fill-opacity=\"1.0\">/32 pair </text></svg>",
-                "x": -345,
-                "y": -47,
                 "z": 2
             }
         ],
@@ -338,42 +329,6 @@
                             "y": -10
                         },
                         "node_id": "d61652c9-84be-43ea-8eb5-7e7aae989639",
-                        "port_number": 0
-                    }
-                ],
-                "suspend": false
-            },
-            {
-                "filters": {},
-                "link_id": "6ac557b9-d76e-4f00-bd10-a6c5376ff68e",
-                "link_style": {
-                    "color": "#000000",
-                    "type": 1,
-                    "width": 1
-                },
-                "nodes": [
-                    {
-                        "adapter_number": 4,
-                        "label": {
-                            "rotation": 0,
-                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
-                            "text": "ether5",
-                            "x": -2,
-                            "y": 68
-                        },
-                        "node_id": "a0abc162-30e4-4c30-8d53-2ac57e2d2082",
-                        "port_number": 0
-                    },
-                    {
-                        "adapter_number": 4,
-                        "label": {
-                            "rotation": 0,
-                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
-                            "text": "ether5",
-                            "x": 73,
-                            "y": -12
-                        },
-                        "node_id": "56d9b88e-bea0-4785-8d89-956c472789e5",
                         "port_number": 0
                     }
                 ],

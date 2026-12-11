@@ -7,10 +7,12 @@ mtcre_outline_*.pdf
 # Local Claude project notes: not published
 CLAUDE.md
 
-# GNS3 project folder: publish only the topology file; VM disks, clones and
-# backups of the project file stay local
-MTCRE-HomeLab/*
-!MTCRE-HomeLab/MTCRE-HomeLab.gns3
+# Working GNS3 project (all zones, VM clones, backups): kept local
+MTCRE-HomeLab/
+
+# Per-lab GNS3 projects: publish only the .gns3 file, not the files GNS3 creates on open
+GNS3/*/*
+!GNS3/*/*.gns3
 
 # Restore-point exports stay local: they hold the RouterOS system id
 before-LAB-*.rsc

@@ -90,7 +90,7 @@ LAB-04/05                          LAB-13/14
 
 ## 🚀 How to follow a lab
 
-1. Build the routers once with [LAB-00](LAB-00%20GNS3%20and%20VirtualBox%20Setup/). Then open the ready-made GNS3 project [`MTCRE-HomeLab/MTCRE-HomeLab.gns3`](MTCRE-HomeLab/MTCRE-HomeLab.gns3), which already holds every lab's topology, or build the topology from the lab page.
+1. Build the routers once with [LAB-00](LAB-00%20GNS3%20and%20VirtualBox%20Setup/). Then open the lab's ready-made GNS3 project from [`GNS3/`](GNS3/) (for example `GNS3/LAB-01/LAB-01.gns3`), or build the topology from the lab page.
 2. Apply the configuration sections in order, with Safe Mode on (`Ctrl+X` in the terminal).
 3. After each step, compare with the ✅ expected result.
 4. Save evidence: screenshots named `<DEVICE> - <what it shows>.png` and an export per router (`/export file=LAB-XX-<DEVICE>`).

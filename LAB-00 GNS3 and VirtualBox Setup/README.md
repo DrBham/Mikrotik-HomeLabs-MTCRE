@@ -183,6 +183,16 @@ Before each lab, save a restore point on every router of the zone, with the rout
 
 GNS3 snapshots are not used: the RouterOS backup stays inside the router and does not depend on GNS3.
 
+## ⚡ Shortcut: open the ready-made GNS3 project
+
+The repository ships the GNS3 project file [`MTCRE-HomeLab/MTCRE-HomeLab.gns3`](../MTCRE-HomeLab/MTCRE-HomeLab.gns3) with every lab zone already placed, cabled and labelled. It is updated each time a lab changes the topology. It holds no router disks, so you only add the routers:
+
+1. Do steps 1 and 2 with the router names the project uses (for now `CHR-R1`, `CHR-R2`, `CHR-R3`). GNS3 finds each router by its VirtualBox VM name, so the names must match exactly.
+2. Start the GNS3 VM, then in GNS3 choose **File → Open project** and pick `MTCRE-HomeLab.gns3` from your clone of this repository.
+3. Do step 7 on every router: new VMs still have the default identity and a DHCP address.
+
+The project file was saved with GNS3 2.2.63 and runs the VPCS nodes on the GNS3 VM (step 5).
+
 ## 🛠️ Troubleshooting
 
 | Symptom | Cause | Fix |
@@ -224,6 +234,7 @@ GNS3 snapshots are not used: the RouterOS backup stays inside the router and doe
 
 | File | Content |
 |---|---|
+| `../MTCRE-HomeLab/MTCRE-HomeLab.gns3` | Ready-made GNS3 project with every lab zone (shortcut section) |
 | `New-ChrVms.ps1` | Creates CHR VMs with their own disk UUID and MAC addresses (step 2) |
 | `VirtualBox - Host-only Adapter.png`, `VirtualBox - Host-only DHCP Server.png` | Host-only network (step 1) |
 | `CHR - Image and Script.png`, `CHR - Router Disks.png`, `VirtualBox - Router VMs.png` | Image, disks and VMs (step 2) |

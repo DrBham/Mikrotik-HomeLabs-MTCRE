@@ -5,8 +5,6 @@
 **Status:** Completed · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox 4 · **Evidence:** recorded (2026-12-11): every step below was run and captured
 **Skills:** MTCRE Module 1: static routes, longest prefix match, summary routes, administrative distance, route flags
 
-![LAB-01 GNS3 topology: CHR-R1, CHR-R2 and CHR-R3 in a triangle, one VPCS on each LAN](<Topology.png>)
-
 ## 📝 Plain summary
 
 A router sends each packet using the route that describes the destination most exactly. This lab builds three routers joined in a triangle, gives router R1 a broad "summary" route and a narrow "specific" route to the same office, and shows that the narrow one is used until it is removed. It then adds a backup route with a worse distance and shows when that backup takes over.

@@ -25,7 +25,7 @@ Every lab page stands on its own: plain summary, topology and addressing, theory
 |---|---|---|---|---|---|
 | 00 | [GNS3 and VirtualBox Setup](LAB-00%20GNS3%20and%20VirtualBox%20Setup/) | One VirtualBox VM per CHR, GNS3 templates, host-only management, VPCS on the GNS3 VM | CHR | ✅ Completed | recorded |
 | 01 | [Static Routing and More Specific Routes](LAB-01%20Static%20Routing%20and%20More%20Specific%20Routes/) | Longest prefix match, summary routes, distance, floating routes | CHR | ✅ Completed | recorded |
-| 02 | [ECMP and Gateway via Interface](LAB-02%20ECMP%20and%20Gateway%20via%20Interface/) | Equal-cost multipath, hash policy, `gateway=IP%interface` | CHR | 🟡 Planned | traced |
+| 02 | [ECMP and Gateway via Interface](LAB-02%20ECMP%20and%20Gateway%20via%20Interface/) | Equal-cost multipath, hash policy, `gateway=IP%interface` | CHR | ✅ Completed | recorded |
 | 03 | [Gateway Check and Failover](LAB-03%20Gateway%20Check%20and%20Failover/) | `check-gateway`, black holes, failover time | CHR | 🟡 Planned | traced |
 | 04 | [Policy Routing](LAB-04%20Policy%20Routing/) | Routing tables, `/routing rule`, mangle `mark-routing`, dual provider | CHR | 🟡 Planned | traced |
 | 05 | [Recursive Next-Hop and Scope](LAB-05%20Recursive%20Next-Hop%20and%20Scope/) | Recursive gateways, `scope` and `target-scope`, upstream failure detection | CHR | 🟡 Planned | traced |

@@ -16,3 +16,7 @@ GNS3/*/*
 
 # Restore-point exports stay local: they hold the RouterOS system id
 before-LAB-*.rsc
+
+# Packet captures stay local: they hold MAC addresses
+*.pcap
+*.pcapng

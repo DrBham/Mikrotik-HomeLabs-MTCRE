@@ -74,6 +74,40 @@ When several routes cover a destination, the router uses the one with the **long
 
 WinBox 4 shows the same flags in capitals in the first column: `DAC` for a connected route, `AS` for an active static route, `S` for a static route that is valid but not used, `XS` for a disabled static route.
 
+### Symbols in the ping and trace output
+
+The PCs print short codes. This line from PC1, before any static route, uses most of them:
+
+```text
+*192.168.1.1 icmp_seq=1 ttl=64 time=8.173 ms (ICMP type:3, code:0, Destination network unreachable)
+```
+
+| Symbol | Meaning |
+|---|---|
+| `*` before an address | Not a normal reply: the device with this address sent back an ICMP message about the packet. Here `192.168.1.1` (R1) reports the problem |
+| `*` alone in a trace | No answer arrived in time for that try (not seen in this lab) |
+| `icmp_seq=1` | Number of the ping: first, second, third and so on |
+| `ttl=64` | Hops the reply had left when it arrived. RouterOS and VPCS start at 64, so `64` means no router in between and `62` means two |
+| `time=8.173 ms` | Time for the packet to go out and the answer to come back |
+| `1`, `2`, `3` at the start of a trace line | Hop number: 1 is the PC's own gateway, 2 the next router, the last one is the destination |
+| Three times on one trace line | Each hop is tried three times |
+| `type:3` | "Destination unreachable"; the code says why |
+| `code:0` | **Network** unreachable: that router has no route to the destination network |
+| `code:1` | **Host** unreachable: the router knows the network, but the host does not answer (not seen in this lab) |
+| `code:3` | **Port** unreachable: the packet reached the destination, but nothing listens on that port. Normal at the end of a trace |
+
+To read an error line, look up the address after `*` in the [Addressing](#addressing) table. That device reports the problem, and the message is about the destination you typed.
+
+### Symbols in the commands
+
+| Symbol | Meaning |
+|---|---|
+| `#` | Comment; the router ignores the line |
+| `[find comment=LAN3-via-R3]` | Selects the entry with that comment, so no item number is needed |
+| `.10N`, `CHR-RN` | `N` stands for the router number: 1, 2 or 3 |
+| `PC1>` | Prompt of the VPCS console; type only what follows it |
+| `<SYSTEM_ID>` | Placeholder for a private value that was removed |
+
 ### RouterOS v6 versus v7
 
 The outline was written for v6. In v7 the commands for static routes are the same, but `/ip route print` shows the routing table with more columns and the flag `H` for hardware-offloaded routes. Use `/ip route print detail` to see distance, scope and target-scope.
@@ -415,6 +449,10 @@ Recorded on 2026-12-11 (Part B screenshots).
 | **Floating route** | A backup route with a higher distance that becomes active only when the main one is gone. |
 | **Asymmetric routing** | Traffic going one way takes a different path than the replies. |
 | **TTL** | A hop counter in each packet; each router lowers it by one. |
+| **Hop** | One router (or the final device) on the path of a packet. |
+| **ICMP** | The protocol devices use for ping and for reporting delivery problems. |
+| **UDP / port** | A simple way to send data / the number that says which program on a device should get it. |
+| **Ping / trace** | Test whether a device answers / list the routers on the way to it. |
 | **CHR / GNS3 / VPCS** | Virtual MikroTik router / network simulator / tiny simulated PC. |
 
 ## 🗂️ Files

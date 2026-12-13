@@ -5,8 +5,6 @@
 **Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 1: routing mark and route policy (RouterOS 7: routing tables, `/routing rule`, mangle `mark-routing`)
 
-<!-- Add Topology.png from GNS3 after the lab run -->
-
 ## 📝 Plain summary
 
 Normal routing looks only at where a packet is going. **Policy routing** also looks at who sent it, or what kind of traffic it is, and can pick a different exit. This lab gives an office router two internet providers. PC1 goes out through provider A, PC2 through provider B, first with a routing rule and then with a firewall mark.
@@ -20,23 +18,9 @@ Normal routing looks only at where a packet is going. **Policy routing** also lo
 
 ## 🗺️ Topology
 
-```text
-                     SERVER 203.0.113.1 (loopback on NET)
-                              CHR-NET
-                    ether2 /          \ ether3
-             172.16.11.0/30            172.16.12.0/30
-                  ether3 /              \ ether3
-              CHR-ISP-A                  CHR-ISP-B
-                  ether2 \              / ether2
-              172.16.1.0/30            172.16.2.0/30
-                    ether2 \          / ether3
-                          CHR-EDGE
-                           ether4  192.168.10.0/24
-                             |
-                          Switch
-                         /      \
-                 PC1 .10          PC2 .20
-```
+![LAB-04 GNS3 topology: CHR-EDGE reaches CHR-NET through CHR-ISP-A or CHR-ISP-B, with PC1 and PC2 behind a switch](<Topology.png>)
+
+The test server `203.0.113.1` is a loopback address on CHR-NET.
 
 LAB-05 reuses this network.
 
@@ -251,7 +235,7 @@ To be written after the lab run.
 
 | File | Content |
 |---|---|
-| `Topology.png` | GNS3 topology (after the run) |
+| `Topology.png` | GNS3 topology, shared with LAB-05 |
 | `LAB-04-EDGE.rsc`, `LAB-04-ISP-A.rsc`, `LAB-04-ISP-B.rsc`, `LAB-04-NET.rsc` | Router exports (after the run) |
 
 ## ⬅️ Back to index

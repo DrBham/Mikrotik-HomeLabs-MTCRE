@@ -5,8 +5,6 @@
 **Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 1: recursive next-hop lookup, `scope` and `target-scope`, `check-gateway` on a recursive gateway
 
-<!-- Add Topology.png from GNS3 after the lab run -->
-
 ## 📝 Plain summary
 
 In LAB-03 the router checked its direct neighbour. But a provider's router can answer pings while its own link to the internet is broken. This lab makes the office router check a host **beyond** each provider. The default route points at that far host, the router works out the real next hop by itself (a **recursive** lookup), and when the far host stops answering, traffic moves to the other provider.
@@ -22,17 +20,7 @@ In LAB-03 the router checked its direct neighbour. But a provider's router can a
 
 Same network as [LAB-04](../LAB-04%20Policy%20Routing/). The failure is made **behind** ISP-A: NET `ether2` is disabled.
 
-```text
-          SERVER 203.0.113.1, CHECK-A 198.51.100.1, CHECK-B 198.51.100.2
-                              CHR-NET
-                    ether2 X          \ ether3
-                       (disabled)      \
-              CHR-ISP-A                  CHR-ISP-B
-                  ether2 \              / ether2
-                          CHR-EDGE
-                             |
-                          PC1, PC2
-```
+![LAB-05 GNS3 topology, same as LAB-04: CHR-EDGE reaches CHR-NET through CHR-ISP-A or CHR-ISP-B](<../LAB-04 Policy Routing/Topology.png>)
 
 ### Addressing
 
@@ -195,7 +183,7 @@ To be written after the lab run.
 
 | File | Content |
 |---|---|
-| `Topology.png` | GNS3 topology (after the run) |
+| [`Topology.png`](../LAB-04%20Policy%20Routing/Topology.png) | GNS3 topology, stored in the LAB-04 folder |
 | `LAB-05-EDGE.rsc` | EDGE export (after the run) |
 
 ## ⬅️ Back to index

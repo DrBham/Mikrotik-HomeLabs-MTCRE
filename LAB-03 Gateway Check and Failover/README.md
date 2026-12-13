@@ -220,7 +220,13 @@ TTL says nothing about the path of the request. R1's routing table shows that on
    |---|---|
    | ![CHR-R3 interfaces: ether2 running again](<R3 - ether2 Enabled.png>) | ![CHR-R1 routes: LAN3-via-R3 AS again, backup S](<R1 - Routes Failback.png>) |
 
-2. **Export** in New Terminal on CHR-R1 and CHR-R3, then copy the files out with WinBox → Files. CHR-R2 was not changed.
+2. **Check the ping on PC1**, still running since Part B.
+
+   ✅ `ttl=62` again, so the replies use the direct link too:
+
+   ![PC1: replies with ttl=62 after the repair](<PC1 - Ping Failback.png>)
+
+3. **Export** in New Terminal on CHR-R1 and CHR-R3, then copy the files out with WinBox → Files. CHR-R2 was not changed.
 
    | CHR-R1 | CHR-R3 |
    |---|---|
@@ -262,7 +268,7 @@ Recorded on 2026-12-13.
 | R1 during that failure | Port and route look healthy | ✅ `ether3` `R`, `LAN3-via-R3` `AS` |
 | R3 `ether2` down, `check-gateway=ping` | Failover in about 11–21 s | ✅ 11 pings lost (27–37), about 20 s |
 | Path after failover | Through R2, `ttl=61` | ✅ `ttl=61`; main route `USI`, backup `AS` |
-| Link repaired | Main route active again | ✅ `LAN3-via-R3` `AS`, backup `S` |
+| Link repaired | Main route active again | ✅ `LAN3-via-R3` `AS`, backup `S`; PC1 back at `ttl=62` |
 
 The 20 seconds is an estimate from the screenshot times. During an outage PC1 sends a ping about every 2 seconds, so the number of lost pings is not the number of seconds.
 
@@ -281,7 +287,6 @@ The 20 seconds is an estimate from the screenshot times. During an outage PC1 se
 - The check proves only that the next router answers. A failure further away is not noticed; LAB-05 deals with that.
 - Each failure was made once. Failover time changes with the moment the link breaks, so 11 lost pings is one example, not an average.
 - Only `check-gateway=ping` with default timers was tested, not `arp`, `bfd` or shorter timers.
-- After the repair, only R1's routing table was captured. There is no screenshot of PC1 back at `ttl=62`.
 - The failure was a disabled port. A crashed router or a pulled cable was not tested.
 
 ## 💡 Lessons learned
@@ -324,7 +329,7 @@ The 20 seconds is an estimate from the screenshot times. During an outage PC1 se
 | `R1 - LAB02 Link Disabled.png`, `R3 - Addresses After.png`, `R1 - Gateway Without Interface.png`, `R3 - Backup Route.png`, `R1 - Routes Before Failure.png`, `R3 - Routes Before Failure.png` | Preparation |
 | `PC1 - Ping Before Failure.png`, `R3 - ether2 Disabled.png`, `PC1 - Ping Black Hole.png`, `R1 - ether3 Still Running.png`, `R1 - Routes Black Hole.png`, `PC1 - Ping After Repair.png` | Part A |
 | `R1 - Check Timers.png`, `R1 - Set Check Gateway.png`, `PC1 - Ping Failover.png`, `R1 - Routes Failover.png` | Part B |
-| `R3 - ether2 Enabled.png`, `R1 - Routes Failback.png` | Part C |
+| `R3 - ether2 Enabled.png`, `R1 - Routes Failback.png`, `PC1 - Ping Failback.png` | Part C |
 | `R1 - Export.png`, `R3 - Export.png` | Final exports |
 | `LAB-03-CHR-R1.rsc`, `LAB-03-CHR-R3.rsc` | Final configuration, `system id` hidden |
 

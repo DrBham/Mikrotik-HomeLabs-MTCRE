@@ -185,7 +185,7 @@ GNS3 snapshots are not used: the RouterOS backup stays inside the router and doe
 
 ## ⚡ Shortcut: open the ready-made GNS3 project
 
-The folder [`GNS3/`](../GNS3/) holds one GNS3 project per lab, for example `GNS3/LAB-01/LAB-01.gns3`, with that lab's nodes already placed, cabled and labelled. A new file is added each time a lab changes the topology. The files hold no router disks, so you only add the routers:
+The folder [`GNS3/`](../GNS3/) holds the GNS3 projects, for example `GNS3/LAB-01/LAB-01.gns3`, with the nodes already placed, cabled and labelled. Labs with the same cabling share one project, and the folder name lists them: `GNS3/LAB-02-03/` is for LAB-02 and LAB-03. A new file is added each time a lab changes the topology. The files hold no router disks, so you only add the routers:
 
 1. Do steps 1 and 2 with the router names the lab uses (LAB-01 to LAB-03: `CHR-R1`, `CHR-R2`, `CHR-R3`). GNS3 finds each router by its VirtualBox VM name, so the names must match exactly.
 2. Start the GNS3 VM, then in GNS3 choose **File → Open project** and pick `GNS3/LAB-XX/LAB-XX.gns3` from your clone of this repository. Open one lab project at a time: labs share the same router VMs.

@@ -74,7 +74,7 @@ If `198.51.100.1` could also be reached through ISP-B, the check would succeed t
 
 > Steps and expected results are `traced`: written from the RouterOS 7 manual, not yet run.
 
-**You need:** the LAB-04 network after section 1 (base network). Disable or remove the LAB-04 rules and mangle entries.
+**You need:** the LAB-04 network after section 1 (base network), on the same GNS3 canvas [`GNS3/LAB-04-05-MTCRE/LAB-04-05-MTCRE.gns3`](../GNS3/LAB-04-05-MTCRE/LAB-04-05-MTCRE.gns3). Disable or remove the LAB-04 rules and mangle entries.
 
 1. Apply section 1 (plain check on the neighbour) on EDGE. From PC1 run `ping 203.0.113.1 -t`. On NET: `/interface disable ether2`.
    ✅ Pings stop and do not return: ISP-A still answers EDGE's check.

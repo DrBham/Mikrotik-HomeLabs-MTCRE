@@ -87,7 +87,7 @@ Each provider only knows its own link. EDGE masquerades traffic leaving each upl
 
 > Steps and expected results are `traced`: written from the RouterOS 7 manual, not yet run.
 
-**You need:** GNS3 with four CHR routers, a switch, two VPCS, the management Cloud.
+**You need:** four CHR VMs named `CHR-EDGE`, `CHR-ISP-A`, `CHR-ISP-B` and `CHR-NET`, built as in [LAB-00](../LAB-00%20GNS3%20and%20VirtualBox%20Setup/), and WinBox. The ready-made GNS3 canvas, shared with LAB-05, is [`GNS3/LAB-04-05-MTCRE/LAB-04-05-MTCRE.gns3`](../GNS3/LAB-04-05-MTCRE/LAB-04-05-MTCRE.gns3).
 
 1. Cable as shown and apply section 1 on all routers.
    ✅ EDGE `/ping 203.0.113.1` gets replies (main table, via ISP-A).

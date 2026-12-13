@@ -6,7 +6,7 @@
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%207.23.8-2563eb?style=flat-square)
 ![GNS3](https://img.shields.io/badge/GNS3-2.2.61-0f766e?style=flat-square)
-![Status](https://img.shields.io/badge/Status-14%20labs%20planned-f59e0b?style=flat-square)
+![Status](https://img.shields.io/badge/Status-3%20of%2014%20labs%20completed-f59e0b?style=flat-square)
 
 </div>
 
@@ -15,7 +15,7 @@
 A company with several offices needs its routers to find the best path between them, switch to a backup when a link fails, connect offices securely over the internet, and keep separate networks apart on the same cables. These labs build that one topic at a time on virtual MikroTik routers on one laptop; one lab uses a real MikroTik hAP lite. Each lab explains the idea in plain words, gives every command, and lists the result expected from each test.
 
 > [!NOTE]
-> All 14 lab pages are written as **guides** and have not been run yet. Their commands are `traced` from the RouterOS 7 manual. Each page changes to `recorded`, with screenshots and exports, as the lab is completed.
+> LAB-01 to LAB-03 have been run and are `recorded`, with screenshots and exports. LAB-04 to LAB-14 are still **guides**: their commands are `traced` from the RouterOS 7 manual and have not been run yet.
 
 ## 📑 Lab index
 
@@ -26,7 +26,7 @@ Every lab page stands on its own: plain summary, topology and addressing, theory
 | 00 | [GNS3 and VirtualBox Setup](LAB-00%20GNS3%20and%20VirtualBox%20Setup/) | One VirtualBox VM per CHR, GNS3 templates, host-only management, VPCS on the GNS3 VM | CHR | ✅ Completed | recorded |
 | 01 | [Static Routing and More Specific Routes](LAB-01%20Static%20Routing%20and%20More%20Specific%20Routes/) | Longest prefix match, summary routes, distance, floating routes | CHR | ✅ Completed | recorded |
 | 02 | [ECMP and Gateway via Interface](LAB-02%20ECMP%20and%20Gateway%20via%20Interface/) | Equal-cost multipath, hash policy, `gateway=IP%interface` | CHR | ✅ Completed | recorded |
-| 03 | [Gateway Check and Failover](LAB-03%20Gateway%20Check%20and%20Failover/) | `check-gateway`, black holes, failover time | CHR | 🟡 Planned | traced |
+| 03 | [Gateway Check and Failover](LAB-03%20Gateway%20Check%20and%20Failover/) | `check-gateway`, black holes, failover time | CHR | ✅ Completed | recorded |
 | 04 | [Policy Routing](LAB-04%20Policy%20Routing/) | Routing tables, `/routing rule`, mangle `mark-routing`, dual provider | CHR | 🟡 Planned | traced |
 | 05 | [Recursive Next-Hop and Scope](LAB-05%20Recursive%20Next-Hop%20and%20Scope/) | Recursive gateways, `scope` and `target-scope`, upstream failure detection | CHR | 🟡 Planned | traced |
 | 06 | [Point-to-Point Addressing](LAB-06%20Point-to-Point%20Addressing/) | `/32` addresses with `network=`, address reuse | CHR | 🟡 Planned | traced |
@@ -121,7 +121,7 @@ LAB-12 OSPF Single Area/
 
 ## ⚠️ Limitations
 
-- **Not run yet:** every lab is a guide until its status changes to Completed. Some RouterOS 7 property names are marked "check on the router" where the manual pages did not confirm them.
+- **Not run yet:** LAB-04 to LAB-14 are guides until their status changes to Completed. Some RouterOS 7 property names are marked "check on the router" where the manual pages did not confirm them.
 - **Simulated internet:** provider and internet routers are CHRs with private or documentation addresses (RFC 5737); there is no real upstream.
 - **CHR free licence:** about 1 Mbps per interface; the labs test reachability and path choice, not throughput.
 - **One physical router:** only LAB-11 uses hardware. Trunks to a second hardware switch are not tested.

@@ -185,10 +185,10 @@ GNS3 snapshots are not used: the RouterOS backup stays inside the router and doe
 
 ## ⚡ Shortcut: open the ready-made GNS3 project
 
-The folder [`GNS3/`](../GNS3/) holds the GNS3 projects, for example `GNS3/LAB-01/LAB-01.gns3`, with the nodes already placed, cabled and labelled. Labs with the same cabling share one project, and the folder name lists them: `GNS3/LAB-02-03/` is for LAB-02 and LAB-03. A new file is added each time a lab changes the topology. The files hold no router disks, so you only add the routers:
+The folder [`GNS3/`](../GNS3/) holds the GNS3 projects, for example `GNS3/LAB-01-MTCRE/LAB-01-MTCRE.gns3`, with the nodes already placed, cabled and labelled. Labs with the same cabling share one project, and the folder name lists them: `GNS3/LAB-02-03-MTCRE/` is for LAB-02 and LAB-03. A new file is added each time a lab changes the topology. The files hold no router disks, so you only add the routers:
 
 1. Do steps 1 and 2 with the router names the lab uses (LAB-01 to LAB-03: `CHR-R1`, `CHR-R2`, `CHR-R3`). GNS3 finds each router by its VirtualBox VM name, so the names must match exactly.
-2. Start the GNS3 VM, then in GNS3 choose **File → Open project** and pick `GNS3/LAB-XX/LAB-XX.gns3` from your clone of this repository. Open one lab project at a time: labs share the same router VMs.
+2. Start the GNS3 VM, then in GNS3 choose **File → Open project** and pick `GNS3/LAB-XX-MTCRE/LAB-XX-MTCRE.gns3` from your clone of this repository. Open one lab project at a time: labs share the same router VMs.
 3. Do step 7 on every router: new VMs still have the default identity and a DHCP address.
 
 The project files were saved with GNS3 2.2.63 and runs the VPCS nodes on the GNS3 VM (step 5).
@@ -234,7 +234,7 @@ The project files were saved with GNS3 2.2.63 and runs the VPCS nodes on the GNS
 
 | File | Content |
 |---|---|
-| `../GNS3/LAB-XX/LAB-XX.gns3` | Ready-made GNS3 project per lab (shortcut section) |
+| `../GNS3/LAB-XX-MTCRE/LAB-XX-MTCRE.gns3` | Ready-made GNS3 project per lab (shortcut section) |
 | `New-ChrVms.ps1` | Creates CHR VMs with their own disk UUID and MAC addresses (step 2) |
 | `VirtualBox - Host-only Adapter.png`, `VirtualBox - Host-only DHCP Server.png` | Host-only network (step 1) |
 | `CHR - Image and Script.png`, `CHR - Router Disks.png`, `VirtualBox - Router VMs.png` | Image, disks and VMs (step 2) |

@@ -114,7 +114,7 @@ TTL says nothing about the path of the request. R1's routing table shows that on
 
 > Run on 2026-12-13 and captured in the screenshots shown (`recorded`). The steps use WinBox; the same settings as commands are in [Configuration](#-configuration).
 
-**You need:** the three routers as [LAB-02](../LAB-02%20ECMP%20and%20Gateway%20via%20Interface/) left them, and WinBox. The cables are the same as in LAB-02, so both labs share the GNS3 canvas [`GNS3/LAB-02-03/LAB-02-03.gns3`](../GNS3/LAB-02-03/LAB-02-03.gns3).
+**You need:** the three routers as [LAB-02](../LAB-02%20ECMP%20and%20Gateway%20via%20Interface/) left them, and WinBox. The cables are the same as in LAB-02, so both labs share the GNS3 canvas [`GNS3/LAB-02-03-MTCRE/LAB-02-03-MTCRE.gns3`](../GNS3/LAB-02-03-MTCRE/LAB-02-03-MTCRE.gns3).
 
 ### Before you start
 

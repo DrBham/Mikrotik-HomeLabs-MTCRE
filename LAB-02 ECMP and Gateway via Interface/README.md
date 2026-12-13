@@ -112,7 +112,7 @@ In v6, ECMP was one route with several gateways. In v7 the [manual](https://manu
 
 > Every step was run on 2026-12-12 (topology and restore points on 2026-12-11) and captured in the screenshots shown (`recorded`). The steps use WinBox where possible; the same settings as commands are in [Configuration](#-configuration).
 
-**You need:** the finished [LAB-01](../LAB-01%20Static%20Routing%20and%20More%20Specific%20Routes/) routers, WinBox, and Wireshark. The ready-made GNS3 canvas is [`GNS3/LAB-02-03/LAB-02-03.gns3`](../GNS3/LAB-02-03/LAB-02-03.gns3).
+**You need:** the finished [LAB-01](../LAB-01%20Static%20Routing%20and%20More%20Specific%20Routes/) routers, WinBox, and Wireshark. The ready-made GNS3 canvas is [`GNS3/LAB-02-03-MTCRE/LAB-02-03-MTCRE.gns3`](../GNS3/LAB-02-03-MTCRE/LAB-02-03-MTCRE.gns3).
 
 ### Before you start
 

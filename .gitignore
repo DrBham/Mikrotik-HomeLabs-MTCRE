@@ -4,9 +4,6 @@
 # Official MikroTik outline: kept locally as a study reference, not published
 mtcre_outline_*.pdf
 
-# Local Claude project notes: not published
-CLAUDE.md
-
 # Per-lab GNS3 projects: publish only the .gns3 file, not the files GNS3 creates on open
 GNS3/*/*
 !GNS3/*/*.gns3

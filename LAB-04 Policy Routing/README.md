@@ -297,6 +297,14 @@ Each provider knows only its own link and has no route to `192.168.10.0/24`. EDG
 
 4. **Export** in New Terminal on every router, for example `/export file=LAB-04-CHR-EDGE`, then copy the files out with WinBox → Files.
 
+   | CHR-EDGE | CHR-ISP-A |
+   |---|---|
+   | ![CHR-EDGE export LAB-04-CHR-EDGE](<EDGE - Export.png>) | ![CHR-ISP-A export LAB-04-CHR-ISP-A](<ISP-A - Export.png>) |
+   | **CHR-ISP-B** | **CHR-NET** |
+   | ![CHR-ISP-B export LAB-04-CHR-ISP-B](<ISP-B - Export.png>) | ![CHR-NET export LAB-04-CHR-NET](<NET - Export.png>) |
+
+   Two of the four were typed without the leading `/`. In the root menu both forms run the same command.
+
 **Reset:** load the restore point on each router, for example `/system backup load name=before-LAB-04-CHR-EDGE.backup`.
 
 ## 🔧 Configuration
@@ -444,6 +452,7 @@ Recorded on 2026-12-16.
 | `EDGE - Routing Tables.png`, `EDGE - Policy Route ISP-A.png`, `EDGE - Policy Route ISP-B.png`, `EDGE - Policy Routes.png` | Part B |
 | `EDGE - Rule PC2.png`, `EDGE - Rule PC1.png`, `PC1 - Trace with Rule.png`, `PC2 - Trace with Rule.png`, `NET - Torch ISP-B.png`, `PC2 - Ping during Torch.png` | Part C |
 | `EDGE - Rules Disabled.png`, `PC2 - Trace Rules Off.png`, `EDGE - Mangle General.png`, `EDGE - Mangle Extra.png`, `EDGE - Mangle Action.png`, `PC2 - Trace with Mangle.png`, `PC1 - Trace with Mangle.png`, `EDGE - Mangle Stats.png` | Part D |
+| `EDGE - Export.png`, `ISP-A - Export.png`, `ISP-B - Export.png`, `NET - Export.png` | Final exports |
 | `LAB-04-CHR-EDGE.rsc`, `LAB-04-CHR-ISP-A.rsc`, `LAB-04-CHR-ISP-B.rsc`, `LAB-04-CHR-NET.rsc` | Final configuration, `system id` hidden |
 
 ## ⬅️ Back to index

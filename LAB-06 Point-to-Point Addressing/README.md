@@ -5,8 +5,6 @@
 **Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 2: point-to-point address configuration (`/32` with `network=`), address reuse across links, static routes over point-to-point links
 
-<!-- Add Topology.png from GNS3 after the lab run -->
-
 ## 📝 Plain summary
 
 A cable between two routers only ever has two devices on it, yet a normal `/30` subnet spends four addresses on it. RouterOS can number such a link with one address per side and a note saying "the other end is this address". This lab numbers a chain of three routers that way, reuses one address on two links, and checks that all offices still reach each other.
@@ -20,14 +18,9 @@ A cable between two routers only ever has two devices on it, yet a normal `/30` 
 
 ## 🗺️ Topology
 
-```text
- PC1 -- ether4 CHR-R1 ether2 ----- ether2 CHR-R2 ether3 ----- ether2 CHR-R3 ether4 -- PC3
-                 10.255.0.1/32    10.255.0.2/32   10.255.0.2/32    10.255.0.3/32
-                 network=.2       network=.1      network=.3       network=.2
-                                        ether4
-                                          |
-                                         PC2
-```
+![LAB-06 GNS3 topology: CHR-R1, CHR-R2 and CHR-R3 in a chain, one PC behind each router, and a spare cable between CHR-R1 ether5 and CHR-R2 ether5](<Topology.png>)
+
+The spare `ether5` cable between CHR-R1 and CHR-R2 is used only in the optional `/31` test (section 4).
 
 ### Addressing
 
@@ -77,7 +70,7 @@ Because each `/32` route points to one peer on one interface, R2 can use the sam
 
 > Steps and expected results are `traced`: written from the RouterOS 7 manual, not yet run.
 
-**You need:** three fresh CHR routers in GNS3, three VPCS, the management Cloud.
+**You need:** the CHR-R1, CHR-R2 and CHR-R3 VMs from [LAB-00](../LAB-00%20GNS3%20and%20VirtualBox%20Setup/), and WinBox. The ready-made GNS3 canvas is [`GNS3/LAB-06-MTCRE/LAB-06-MTCRE.gns3`](../GNS3/LAB-06-MTCRE/LAB-06-MTCRE.gns3).
 
 1. Apply section 1 on R1 and R2 (link A).
    ✅ `/ip route print` on R1 shows `DAc 10.255.0.2/32 ether2`. `/ping 10.255.0.2` replies.
@@ -214,7 +207,7 @@ To be written after the lab run.
 
 | File | Content |
 |---|---|
-| `Topology.png` | GNS3 topology (after the run) |
+| `Topology.png` | GNS3 topology |
 | `LAB-06-R1.rsc`, `LAB-06-R2.rsc`, `LAB-06-R3.rsc` | Router exports (after the run) |
 
 ## ⬅️ Back to index

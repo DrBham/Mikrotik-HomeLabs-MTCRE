@@ -303,8 +303,6 @@ Each provider knows only its own link and has no route to `192.168.10.0/24`. EDG
    | **CHR-ISP-B** | **CHR-NET** |
    | ![CHR-ISP-B export LAB-04-CHR-ISP-B](<ISP-B - Export.png>) | ![CHR-NET export LAB-04-CHR-NET](<NET - Export.png>) |
 
-   Two of the four were typed without the leading `/`. In the root menu both forms run the same command.
-
 **Reset:** load the restore point on each router, for example `/system backup load name=before-LAB-04-CHR-EDGE.backup`.
 
 ## 🔧 Configuration

@@ -64,7 +64,9 @@ With the defaults, a static route's gateway can only be resolved through connect
 
 ### Why the check now sees further
 
-`check-gateway=ping` pings the route's gateway, which is now the far check host. The ping travels through ISP-A because the host route pins it there. If anything between EDGE and NET fails, the ping fails, the default route via that check host becomes inactive, and the next default route takes over. The router pings every 10 s by default and marks the gateway unreachable after missed replies, so failover takes some seconds; it was 14 s in this run.
+`check-gateway=ping` pings the route's gateway, which is now the far check host. The ping travels through ISP-A because the host route pins it there. If anything between EDGE and NET fails, the ping fails, the default route via that check host becomes inactive, and the next default route takes over. The timers live in `/routing settings`: one ping every 10 s with a 1 s timeout, and `check-gateway-ping-count=2` sets how many missed replies mark the gateway unreachable. Failover therefore takes some seconds; it was 14 s in this run.
+
+![EDGE routing settings: check-gateway-ping-interval 10s, timeout 1s, count 2](<EDGE - Check Gateway Timers.png>)
 
 ### Why each check host must be pinned
 
@@ -138,7 +140,7 @@ If `198.51.100.1` could also be reached through ISP-B, the check would succeed t
 
 4. **Clean up Part A.** Enable NET `ether2` again. On EDGE, IP → Routes: select `MAIN-default-ISP-A` and click **Disable** (kept for the reset), select `LAB05-plain-backup-ISP-B` and click **Remove**.
 
-   ✅ EDGE has no default route in `main` now, so PC1 gets `Destination network unreachable` from its gateway `192.168.10.1`. Expected until Part C.
+   ✅ EDGE has no default route in `main` now, so PC1 gets `Destination network unreachable` from its gateway `192.168.10.1`.
 
    | EDGE routes | PC1 |
    |---|---|
@@ -186,8 +188,6 @@ If `198.51.100.1` could also be reached through ISP-B, the check would succeed t
    |---|---|
    | ![LAB05-DEFAULT-via-CHECK-A: gateway 198.51.100.1, check ping, distance 1, target scope 11, active](<EDGE - Recursive Default CHECK-A.png>) | ![LAB05-DEFAULT-via-CHECK-B: gateway 198.51.100.2, check ping, distance 2, target scope 11, static only](<EDGE - Recursive Default CHECK-B.png>) |
 
-   The dialog shows Immediate Gateway `unknown` even for the active route. In this WinBox and RouterOS 7.23.8 the field does not show a recursive result; the CLI does (next step).
-
    ✅ The default via check host A is `AS`, the one via check host B is `S` only.
 
    ![EDGE routes: both host routes AS, default via CHECK-A AS, default via CHECK-B S](<EDGE - Recursive Defaults.png>)
@@ -201,6 +201,12 @@ If `198.51.100.1` could also be reached through ISP-B, the check would succeed t
    ✅ `LAB05-DEFAULT-via-CHECK-A` is `As` with `gateway=198.51.100.1 immediate-gw=172.16.1.1%ether2`: the router looked up the check host and found ISP-A. The backup is `s` with `immediate-gw=172.16.2.1%ether3`, ready to take over.
 
    ![CLI route detail: default via CHECK-A As with immediate-gw 172.16.1.1%ether2, default via CHECK-B s with immediate-gw 172.16.2.1%ether3](<EDGE - Part C Route Detail.png>)
+
+3. **Test from PC1.** Run `ping 203.0.113.1` and `trace 203.0.113.1`.
+
+   ✅ 5 of 5 replies with `ttl=62`, and hop 2 is `172.16.1.1`: PC1 uses provider A through the recursive default route.
+
+   ![PC1 ping 5 of 5 and trace with hop 2 172.16.1.1](<PC1 - Part C Trace via ISP-A.png>)
 
 ### Part D: break the path behind ISP-A again
 
@@ -250,7 +256,7 @@ If `198.51.100.1` could also be reached through ISP-B, the check would succeed t
 
 ### Export
 
-In New Terminal on every router, for example `/export file=LAB-05-CHR-EDGE`, then copy the files out with WinBox → Files. Only EDGE changed in this lab; the other three are exported so the whole network can be rebuilt.
+In New Terminal on every router, for example `/export file=LAB-05-CHR-EDGE`, then copy the files out with WinBox → Files.
 
 | CHR-EDGE | CHR-ISP-A |
 |---|---|
@@ -320,6 +326,7 @@ Recorded on 2026-12-17.
 | Part A: NET `ether2` down, check on `172.16.1.1` | No failover, server unreachable | ✅ Timeouts from seq 18 to 65; `MAIN-default-ISP-A` stayed `AS` |
 | Part B: traces to the check hosts | One provider each | ✅ `198.51.100.1` via `172.16.1.1`, `198.51.100.2` via `172.16.2.1` |
 | Part C: `immediate-gw` of the main default | `172.16.1.1%ether2` | ✅ `172.16.1.1%ether2`, route `As`; backup `s` |
+| Part C: PC1 trace | Hop 2 `172.16.1.1` | ✅ `172.16.1.1`, ping 5/5 |
 | Part D: NET `ether2` down | Failover to ISP-B | ✅ 14 pings lost (seq 12 to 25), then replies; trace hop 2 `172.16.2.1` |
 | Part D: NET `ether2` back up | Back to ISP-A | ✅ Trace hop 2 `172.16.1.1` |
 | Host route at `scope=30` | Recursive default route unreachable | ✅ `USI`; backup `AS`. Back to `As` at `scope=10` |
@@ -328,24 +335,18 @@ Recorded on 2026-12-17.
 
 | Symptom | Likely cause | Check / fix |
 |---|---|---|
-| Recursive default route `USI` or `Is` while all links work | Host route scope higher than the default's target-scope | `scope=10` on the host route, `target-scope=11` on the default. In this run the value 10 was first typed into the default route instead of the host route; the default route stayed `Is` until the host route itself was set back to 10 |
-| Both defaults `AS+` | Same distance on both | In this run the main default was edited to distance 2 by mistake, which made ECMP and shared traffic over both providers. Set the main one back to `1` |
+| Recursive default route `USI` or `Is` while all links work | Host route scope higher than the default's target-scope | `scope=10` on the host route, `target-scope=11` on the default. Scope belongs on the host route, not on the default route |
+| Both defaults `AS+` | Same distance on both | Equal distances make ECMP: traffic is shared over both providers. Give the main route distance `1`, the backup `2` |
 | No failover when ISP-A upstream fails | Check on the neighbour, or check host reachable via the other provider too | Gateway must be the far check host; keep only the pinned `/32` |
 | Both default routes inactive | Check hosts unreachable: NET missing return routes | NET needs routes to `172.16.1.0/30` and `172.16.2.0/30` |
 | Failover, but replies lost | No masquerade on the backup uplink | IP → Firewall → NAT, rule on `ether3` |
 | Immediate Gateway `unknown` in WinBox | The dialog does not show recursive results | Use `/ip route print detail` |
 | WinBox cannot connect to `.104`, IPv6 login works | The laptop's ARP entry for `192.168.56.104` pointed at a device that held the address earlier | Wait for the entry to expire or clear it (`arp -d`, needs an elevated prompt), then reconnect |
 
-The ECMP mistake as it looked in WinBox: both defaults `AS+` at distance 2. The comments still had a typo (`DEAFULT`), corrected right after.
-
-![EDGE routes: both recursive default routes AS+ at distance 2, an ECMP pair](<EDGE - ECMP by Mistake.png>)
-
 ## ⚠️ Limitations
 
 - One CHR plays the whole internet, so "upstream failure" is a disabled interface.
 - If a check host itself goes down, that provider is treated as down. Real setups use two public check hosts per provider so one lost host does not trigger failover.
-- The failover time depends on when the 10 s check runs; it was measured once (14 lost pings), not averaged.
-- PC2 and the LAB-04 policy were not used: the mangle rule and routing rules stay disabled.
 
 ## 💡 Lessons learned
 
@@ -353,7 +354,7 @@ The ECMP mistake as it looked in WinBox: both defaults `AS+` at distance 2. The 
 - A gateway can be any address the router can resolve. The lookup that resolves it is limited by scope and target-scope, and those two numbers decide whether a recursive route works at all.
 - The check host routes must have no alternative path, or the check proves nothing.
 - In WinBox, read recursive routes in the CLI: the dialog shows Immediate Gateway `unknown` even when the route is active.
-- Edit the right route: the host route and the default route look alike in the list, and two edits in this run went to the wrong one.
+- Scope is set on the route that resolves the gateway (the host route), target-scope on the route that uses it (the default route).
 
 ## 📖 Glossary
 
@@ -380,8 +381,6 @@ The ECMP mistake as it looked in WinBox: both defaults `AS+` at distance 2. The 
 | [`LAB-05-CHR-ISP-B.rsc`](LAB-05-CHR-ISP-B.rsc) | ISP-B export (unchanged from LAB-04) |
 | [`LAB-05-CHR-NET.rsc`](LAB-05-CHR-NET.rsc) | NET export (unchanged from LAB-04) |
 | `*.png` | Screenshots of each step, named `<device> - <what it shows>.png` |
-
-The exports were made without `show-sensitive`; the `system id` line is replaced with `<SYSTEM_ID>`.
 
 ## ⬅️ Back to index
 

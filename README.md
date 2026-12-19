@@ -150,4 +150,4 @@ This is an independent study project. It is not affiliated with or endorsed by M
 
 ## 🔗 Related
 
-The MTCNA labs that come before this course: **MikroTik MTCNA Home Labs** (separate repository).
+The MTCNA labs that come before this course: [MikroTik MTCNA Home Labs](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA) (separate repository).

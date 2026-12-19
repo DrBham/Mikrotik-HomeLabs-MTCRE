@@ -2,7 +2,7 @@
 
 **Router links numbered with single `/32` addresses instead of whole subnets, saving addresses without losing reachability.**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 2: point-to-point address configuration (`/32` with `network=`), address reuse across links, static routes over point-to-point links
 
 ## 📝 Plain summary
@@ -149,7 +149,7 @@ PC1> trace 192.168.3.10
 
 ### 4. Optional experiment: `/31`
 
-RFC 3021 defines `/31` for point-to-point links (two addresses, no network or broadcast address). Whether RouterOS 7.21.5 forwards correctly with it is not confirmed in this README. Try it on a spare link and record the result:
+RFC 3021 defines `/31` for point-to-point links (two addresses, no network or broadcast address). Whether RouterOS 7.23.8 forwards correctly with it is not confirmed in this README. Try it on a spare link and record the result:
 
 ```routeros
 # CHR-R1, spare ether5 to R2 ether5

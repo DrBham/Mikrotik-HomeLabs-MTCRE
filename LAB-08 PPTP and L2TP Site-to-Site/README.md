@@ -2,7 +2,7 @@
 
 **The branch router dials the head office over PPP tunnels, first with legacy PPTP, then with L2TP protected by IPsec.**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 3: PPP-based tunnels, PPTP, L2TP, L2TP/IPsec, server bindings, routing to the remote LAN over a PPP interface
 
 <!-- Add Topology.png from GNS3 after the lab run -->

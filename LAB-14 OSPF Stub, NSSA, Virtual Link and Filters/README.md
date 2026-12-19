@@ -2,7 +2,7 @@
 
 **Shrinking what small areas must know, rescuing an area cut off from the backbone, running OSPF without multicast, and seeing what OSPF filters can and cannot hide.**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 4: area ranges (route aggregation), stub and totally stubby areas, NSSA and type 7 LSAs, virtual links and their limits, NBMA and multicast problems, OSPF routing filters and their limits
 
 <!-- Add Topology.png from GNS3 after the lab run -->

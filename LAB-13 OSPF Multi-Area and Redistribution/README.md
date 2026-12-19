@@ -2,7 +2,7 @@
 
 **Five routers in three areas, with border routers summarizing between areas and one router injecting outside routes as type 1 and type 2 externals.**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 4: OSPF network structure, areas, router types (internal, backbone, ABR, ASBR), LSA types 3, 4, 5, external route distribution (type 1 and type 2), default route origination, routing filters
 
 <!-- Add Topology.png from GNS3 after the lab run -->

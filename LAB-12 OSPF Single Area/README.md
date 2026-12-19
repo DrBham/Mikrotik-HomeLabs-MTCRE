@@ -2,7 +2,7 @@
 
 **Four routers that find each other, elect a leader on their shared segment and build their routes by themselves.**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 4: what OSPF is, Hello protocol, neighbor states, DR and BDR election, LSA types 1 and 2, interface cost and types (broadcast, ptp), SPF calculation, passive interfaces
 
 <!-- Add Topology.png from GNS3 after the lab run -->

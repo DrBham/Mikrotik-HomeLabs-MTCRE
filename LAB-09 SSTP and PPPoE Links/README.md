@@ -2,7 +2,7 @@
 
 **A certificate-checked SSTP tunnel between the offices, plus a PPPoE "private line" that becomes the preferred path with SSTP as backup.**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 3: SSTP with a private CA and certificate verification, PPPoE as a router-to-router link, MTU and MSS, tunnel failover with distance
 
 <!-- Add Topology.png from GNS3 after the lab run -->

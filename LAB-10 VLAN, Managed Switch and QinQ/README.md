@@ -2,7 +2,7 @@
 
 **One cable carrying several separate networks: a router-on-a-stick with a CHR acting as managed switch, then a provider carrying a customer's VLANs inside its own tag (QinQ).**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 3: VLAN and its usage, VLAN and managed switch (bridge VLAN filtering), inter-VLAN routing, QinQ implementation
 
 <!-- Add Topology.png from GNS3 after the lab run -->

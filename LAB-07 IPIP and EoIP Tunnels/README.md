@@ -2,7 +2,7 @@
 
 **Two offices joined across a provider that does not know their networks: one routed tunnel (IPIP) and one tunnel that stretches a LAN (EoIP).**
 
-**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.21.5, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
+**Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 3: what a VPN is, VPN types, site-to-site tunnels, IPIP, EoIP, tunnel MTU, IPsec secret on a tunnel
 
 <!-- Add Topology.png from GNS3 after the lab run -->

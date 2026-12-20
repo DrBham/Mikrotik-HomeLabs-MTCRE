@@ -6,7 +6,7 @@
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%207.23.8-2563eb?style=flat-square)
 ![GNS3](https://img.shields.io/badge/GNS3-2.2.61-0f766e?style=flat-square)
-![Status](https://img.shields.io/badge/Status-5%20of%2014%20labs%20completed-f59e0b?style=flat-square)
+![Status](https://img.shields.io/badge/Status-6%20of%2014%20labs%20completed-f59e0b?style=flat-square)
 
 </div>
 
@@ -15,7 +15,7 @@
 A company with several offices needs its routers to find the best path between them, switch to a backup when a link fails, connect offices securely over the internet, and keep separate networks apart on the same cables. These labs build that one topic at a time on virtual MikroTik routers on one laptop; one lab uses a real MikroTik hAP lite. Each lab explains the idea in plain words, gives every command, and lists the result expected from each test.
 
 > [!NOTE]
-> LAB-01 to LAB-05 have been run and are `recorded`, with screenshots and exports. LAB-06 to LAB-14 are still **guides**: their commands are `traced` from the RouterOS 7 manual and have not been run yet.
+> LAB-01 to LAB-06 have been run and are `recorded`, with screenshots and exports. LAB-07 to LAB-14 are still **guides**: their commands are `traced` from the RouterOS 7 manual and have not been run yet.
 
 ## 📑 Lab index
 
@@ -29,7 +29,7 @@ Every lab page stands on its own: plain summary, topology and addressing, theory
 | 03 | [Gateway Check and Failover](LAB-03%20Gateway%20Check%20and%20Failover/) | `check-gateway`, black holes, failover time | CHR | ✅ Completed | recorded |
 | 04 | [Policy Routing](LAB-04%20Policy%20Routing/) | Routing tables, `/routing rule`, mangle `mark-routing`, dual provider | CHR | ✅ Completed | recorded |
 | 05 | [Recursive Next-Hop and Scope](LAB-05%20Recursive%20Next-Hop%20and%20Scope/) | Recursive gateways, `scope` and `target-scope`, upstream failure detection | CHR | ✅ Completed | recorded |
-| 06 | [Point-to-Point Addressing](LAB-06%20Point-to-Point%20Addressing/) | `/32` addresses with `network=`, address reuse | CHR | 🟡 Planned | traced |
+| 06 | [Point-to-Point Addressing](LAB-06%20Point-to-Point%20Addressing/) | `/32` addresses with `network=`, address reuse, `/31` | CHR | ✅ Completed | recorded |
 | 07 | [IPIP and EoIP Tunnels](LAB-07%20IPIP%20and%20EoIP%20Tunnels/) | VPN types, routed and Layer-2 tunnels, IPsec secret, MTU | CHR | 🟡 Planned | traced |
 | 08 | [PPTP and L2TP Site-to-Site](LAB-08%20PPTP%20and%20L2TP%20Site-to-Site/) | PPP server and client, L2TP/IPsec, server bindings | CHR | 🟡 Planned | traced |
 | 09 | [SSTP and PPPoE Links](LAB-09%20SSTP%20and%20PPPoE%20Links/) | SSTP with a private CA, PPPoE link, MSS, tunnel failover | CHR | 🟡 Planned | traced |
@@ -121,7 +121,7 @@ LAB-12 OSPF Single Area/
 
 ## ⚠️ Limitations
 
-- **Not run yet:** LAB-06 to LAB-14 are guides until their status changes to Completed. Some RouterOS 7 property names are marked "check on the router" where the manual pages did not confirm them.
+- **Not run yet:** LAB-07 to LAB-14 are guides until their status changes to Completed. Some RouterOS 7 property names are marked "check on the router" where the manual pages did not confirm them.
 - **Simulated internet:** provider and internet routers are CHRs with private or documentation addresses (RFC 5737); there is no real upstream.
 - **CHR free licence:** about 1 Mbps per interface; the labs test reachability and path choice, not throughput.
 - **One physical router:** only LAB-11 uses hardware. Trunks to a second hardware switch are not tested.

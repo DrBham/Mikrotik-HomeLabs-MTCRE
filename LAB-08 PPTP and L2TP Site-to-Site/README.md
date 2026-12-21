@@ -5,8 +5,6 @@
 **Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 3: PPP-based tunnels, PPTP, L2TP, L2TP/IPsec, server bindings, routing to the remote LAN over a PPP interface
 
-<!-- Add Topology.png from GNS3 after the lab run -->
-
 ## 📝 Plain summary
 
 In LAB-07 both routers were configured as equals. With **PPP tunnels** one router is a server that waits for calls and the other is a client that logs in with a username and password, like a phone call between offices. This lab makes HQ the server and BRANCH the caller. It first uses **PPTP**, an old method that is easy but no longer safe, and then **L2TP with IPsec**, which encrypts the call properly.
@@ -22,10 +20,9 @@ In LAB-07 both routers were configured as equals. With **PPP tunnels** one route
 
 Same three routers as [LAB-07](../LAB-07%20IPIP%20and%20EoIP%20Tunnels/): HQ `172.16.1.2`, ISP, BRANCH `172.16.2.2`, LANs `192.168.10.0/24` (PC1) and `192.168.20.0/24` (PC2).
 
-```text
-  PC1 -- CHR-HQ (PPP server) ---- CHR-ISP ---- CHR-BRANCH (PPP client) -- PC2
-          10.20.20.1   ==== PPTP, then L2TP/IPsec ====   10.20.20.2
-```
+![LAB-08 GNS3 topology, same as LAB-07: CHR-HQ and CHR-BRANCH both connect to CHR-ISP](<../LAB-07 IPIP and EoIP Tunnels/Topology.png>)
+
+The PPP tunnel runs from CHR-BRANCH (client) to CHR-HQ (server) across CHR-ISP: HQ `10.20.20.1`, BRANCH `10.20.20.2`. PC3 and PC4 are not used.
 
 ### Addressing
 
@@ -73,7 +70,7 @@ The PPP secret also has a `routes` property that adds a route on the server when
 
 > Steps and expected results are `traced`: written from the RouterOS 7 manual, not yet run.
 
-**You need:** the LAB-07 network after section 1; Wireshark on the HQ–ISP link.
+**You need:** the LAB-07 network after section 1, on the same GNS3 canvas [`GNS3/LAB-07-08-MTCRE/LAB-07-08-MTCRE.gns3`](../GNS3/LAB-07-08-MTCRE/LAB-07-08-MTCRE.gns3); Wireshark on the HQ–ISP link.
 
 1. Apply section 1 (remove LAB-07 tunnels) and section 2 (PPP user on HQ).
    ✅ PC1 → PC2 fails again. `/ppp secret print` on HQ lists `branch`.
@@ -214,7 +211,7 @@ To be written after the lab run.
 
 | File | Content |
 |---|---|
-| `Topology.png` | GNS3 topology (after the run) |
+| [`Topology.png`](../LAB-07%20IPIP%20and%20EoIP%20Tunnels/Topology.png) | GNS3 topology, stored in the LAB-07 folder |
 | `LAB-08-HQ.rsc`, `LAB-08-BRANCH.rsc` | Router exports, secrets removed (after the run) |
 
 ## ⬅️ Back to index

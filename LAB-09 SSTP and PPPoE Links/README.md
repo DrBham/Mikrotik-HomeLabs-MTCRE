@@ -166,12 +166,12 @@ The negative test (an address the certificate does not name) needs the PPPoE lin
 
 ```routeros
 # CHR-HQ
-/ip route remove [find comment~"LAB08"]
+/ip route disable [find comment~"LAB08"]
 /ip route add dst-address=192.168.20.0/24 gateway=pppoe-branch distance=1 comment=LAB09-via-PPPoE
 /ip route add dst-address=192.168.20.0/24 gateway=sstp-branch distance=2 comment=LAB09-via-SSTP
 
 # CHR-BRANCH
-/ip route remove [find comment~"LAB08"]
+/ip route disable [find comment~"LAB08"]
 /ip route add dst-address=192.168.10.0/24 gateway=pppoe-to-hq distance=1 comment=LAB09-via-PPPoE
 /ip route add dst-address=192.168.10.0/24 gateway=sstp-to-hq distance=2 comment=LAB09-via-SSTP
 

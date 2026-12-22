@@ -1,0 +1,502 @@
+{
+    "auto_close": true,
+    "auto_open": false,
+    "auto_start": false,
+    "drawing_grid_size": 25,
+    "grid_size": 75,
+    "name": "LAB-09-MTCRE",
+    "project_id": "b4d4b493-f387-4471-ae9c-e4acfa9d0eb7",
+    "revision": 9,
+    "scene_height": 1000,
+    "scene_width": 2000,
+    "show_grid": false,
+    "show_interface_labels": true,
+    "show_layers": false,
+    "snap_to_grid": false,
+    "supplier": null,
+    "topology": {
+        "computes": [],
+        "drawings": [
+            {
+                "drawing_id": "44f9463b-b92e-42cc-b6e6-b13940b06a90",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"980\" height=\"570\"><rect width=\"980\" height=\"570\" fill=\"#ed95ff\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#000000\" /></svg>",
+                "x": -490,
+                "y": -240,
+                "z": 0
+            },
+            {
+                "drawing_id": "c0f54ea3-e114-467d-95cb-69e6c934102b",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"318\" height=\"26\"><text font-family=\"Arial\" font-size=\"12.0\" font-weight=\"bold\" fill=\"#ffffff\" fill-opacity=\"1.0\">TWO SITES + DIRECT LINE: LAB-09</text></svg>",
+                "x": -478,
+                "y": -228,
+                "z": 2
+            },
+            {
+                "drawing_id": "ead43e4f-3f2e-4323-ab7a-f9ccee524342",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"112\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ff0000\" fill-opacity=\"1.0\">172.16.1.0/30</text></svg>",
+                "x": -255,
+                "y": -85,
+                "z": 2
+            },
+            {
+                "drawing_id": "5ba23377-028e-4f2b-a511-358d8a480072",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"112\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ff0000\" fill-opacity=\"1.0\">172.16.2.0/30</text></svg>",
+                "x": 165,
+                "y": -85,
+                "z": 2
+            },
+            {
+                "drawing_id": "99fe50df-af30-42d7-a9d3-1887cb2126be",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"128\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#55007f\" fill-opacity=\"1.0\">192.168.10.0/24</text></svg>",
+                "x": -268,
+                "y": 120,
+                "z": 2
+            },
+            {
+                "drawing_id": "5e804e88-eb5f-4ef5-aa59-144cd5e9cbdb",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"128\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#55007f\" fill-opacity=\"1.0\">192.168.20.0/24</text></svg>",
+                "x": 292,
+                "y": 120,
+                "z": 2
+            },
+            {
+                "drawing_id": "a03a6541-bd61-4942-8dbc-2c17b7411a64",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"32\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#55007f\" fill-opacity=\"1.0\">.10</text></svg>",
+                "x": -240,
+                "y": 225,
+                "z": 2
+            },
+            {
+                "drawing_id": "b8552e40-511d-4165-a5f2-4a1aed26a033",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"32\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#55007f\" fill-opacity=\"1.0\">.10</text></svg>",
+                "x": 320,
+                "y": 225,
+                "z": 2
+            },
+            {
+                "drawing_id": "0f5ea48a-88de-4d02-be6a-4d1b59ca172a",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"80\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ffff7f\" fill-opacity=\"1.0\">mgmt .102</text></svg>",
+                "x": 42,
+                "y": -185,
+                "z": 2
+            },
+            {
+                "drawing_id": "ec140259-e250-4aef-bbb4-d4a91dcc514f",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"80\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ffff7f\" fill-opacity=\"1.0\">mgmt .101</text></svg>",
+                "x": -390,
+                "y": 18,
+                "z": 2
+            },
+            {
+                "drawing_id": "82ed2806-99e4-406f-9d30-56c73cb5bd62",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"80\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#ffff7f\" fill-opacity=\"1.0\">mgmt .103</text></svg>",
+                "x": 322,
+                "y": 18,
+                "z": 2
+            },
+            {
+                "drawing_id": "6a7abdb4-c9ac-44b2-bc20-26341a96a677",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"240\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#0000ff\" fill-opacity=\"1.0\">SSTP over the ISP: 10.20.20.0</text></svg>",
+                "x": -104,
+                "y": -55,
+                "z": 2
+            },
+            {
+                "drawing_id": "808d1e5b-0529-46f0-a955-77f548ef647f",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"224\" height=\"23\"><text font-family=\"Arial\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#0000ff\" fill-opacity=\"1.0\">PPPoE on ether4: 10.20.30.0</text></svg>",
+                "x": -98,
+                "y": 38,
+                "z": 2
+            }
+        ],
+        "links": [
+            {
+                "filters": {},
+                "link_id": "dfa075f8-4f60-4199-90e4-39c5b46cdb0d",
+                "link_style": {
+                    "color": "#000000",
+                    "type": 1,
+                    "width": 1
+                },
+                "nodes": [
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "ether2",
+                            "x": -58,
+                            "y": 22
+                        },
+                        "node_id": "425b76bf-7e20-4922-9e96-4bb72b1e7873",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "ether2",
+                            "x": 80,
+                            "y": -8
+                        },
+                        "node_id": "fc6d8350-7b72-4b4d-a5ac-c25458e72212",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "c841db23-3c6a-4c62-91b8-6ffe0665d75d",
+                "link_style": {
+                    "color": "#000000",
+                    "type": 1,
+                    "width": 1
+                },
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "ether3",
+                            "x": 76,
+                            "y": 22
+                        },
+                        "node_id": "425b76bf-7e20-4922-9e96-4bb72b1e7873",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "ether2",
+                            "x": -64,
+                            "y": -8
+                        },
+                        "node_id": "0c5a0cef-ed63-454c-85f2-f5238fdc80d3",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "3d0fa27d-5815-4217-b952-7408e062f7b9",
+                "link_style": {
+                    "color": "#000000",
+                    "type": 1,
+                    "width": 1
+                },
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "ether3",
+                            "x": 38,
+                            "y": 58
+                        },
+                        "node_id": "fc6d8350-7b72-4b4d-a5ac-c25458e72212",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "e0",
+                            "x": 40,
+                            "y": -22
+                        },
+                        "node_id": "749fbd8e-5d18-4482-9480-877d1fc57d5f",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "8a6f8c95-a9a2-4893-860e-2c01494ae994",
+                "link_style": {
+                    "color": "#000000",
+                    "type": 1,
+                    "width": 1
+                },
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "ether3",
+                            "x": 38,
+                            "y": 58
+                        },
+                        "node_id": "0c5a0cef-ed63-454c-85f2-f5238fdc80d3",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "e0",
+                            "x": 40,
+                            "y": -22
+                        },
+                        "node_id": "07894851-2d72-4f3a-8993-d09071b2ae9d",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "81ec7ad2-17ef-4027-af60-5159d822513b",
+                "link_style": {
+                    "color": "#000000",
+                    "type": 1,
+                    "width": 1
+                },
+                "nodes": [
+                    {
+                        "adapter_number": 3,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "ether4",
+                            "x": 74,
+                            "y": 26
+                        },
+                        "node_id": "fc6d8350-7b72-4b4d-a5ac-c25458e72212",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 3,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                            "text": "ether4",
+                            "x": -58,
+                            "y": 26
+                        },
+                        "node_id": "0c5a0cef-ed63-454c-85f2-f5238fdc80d3",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            }
+        ],
+        "nodes": [
+            {
+                "compute_id": "local",
+                "console": null,
+                "console_auto_start": false,
+                "console_type": "none",
+                "custom_adapters": [],
+                "first_port_name": "",
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                    "text": "CHR-ISP",
+                    "x": 4,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "CHR-ISP",
+                "node_id": "425b76bf-7e20-4922-9e96-4bb72b1e7873",
+                "node_type": "virtualbox",
+                "port_name_format": "ether{port1}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapter_type": "Paravirtualized Network (virtio-net)",
+                    "adapters": 6,
+                    "headless": true,
+                    "linked_clone": false,
+                    "on_close": "power_off",
+                    "ram": 256,
+                    "usage": "",
+                    "use_any_adapter": false,
+                    "vmname": "MTCRE-CHR-ISP"
+                },
+                "symbol": ":/symbols/classic/router.svg",
+                "template_id": null,
+                "width": 66,
+                "x": -33,
+                "y": -172,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": null,
+                "console_auto_start": false,
+                "console_type": "none",
+                "custom_adapters": [],
+                "first_port_name": "",
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                    "text": "CHR-HQ",
+                    "x": 4,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "CHR-HQ",
+                "node_id": "fc6d8350-7b72-4b4d-a5ac-c25458e72212",
+                "node_type": "virtualbox",
+                "port_name_format": "ether{port1}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapter_type": "Paravirtualized Network (virtio-net)",
+                    "adapters": 6,
+                    "headless": true,
+                    "linked_clone": false,
+                    "on_close": "power_off",
+                    "ram": 256,
+                    "usage": "",
+                    "use_any_adapter": false,
+                    "vmname": "MTCRE-CHR-HQ"
+                },
+                "symbol": ":/symbols/classic/router.svg",
+                "template_id": null,
+                "width": 66,
+                "x": -313,
+                "y": 8,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": null,
+                "console_auto_start": false,
+                "console_type": "none",
+                "custom_adapters": [],
+                "first_port_name": "",
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                    "text": "CHR-BRANCH",
+                    "x": -10,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "CHR-BRANCH",
+                "node_id": "0c5a0cef-ed63-454c-85f2-f5238fdc80d3",
+                "node_type": "virtualbox",
+                "port_name_format": "ether{port1}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapter_type": "Paravirtualized Network (virtio-net)",
+                    "adapters": 6,
+                    "headless": true,
+                    "linked_clone": false,
+                    "on_close": "power_off",
+                    "ram": 256,
+                    "usage": "",
+                    "use_any_adapter": false,
+                    "vmname": "MTCRE-CHR-BRANCH"
+                },
+                "symbol": ":/symbols/classic/router.svg",
+                "template_id": null,
+                "width": 66,
+                "x": 247,
+                "y": 8,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5000,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                    "text": "PC1",
+                    "x": 17,
+                    "y": 62
+                },
+                "locked": false,
+                "name": "PC1",
+                "node_id": "749fbd8e-5d18-4482-9480-877d1fc57d5f",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": -312,
+                "y": 201,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5002,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: Arial;font-size: 10.0;font-weight: bold;fill: #ffffff;fill-opacity: 1.0;",
+                    "text": "PC2",
+                    "x": 17,
+                    "y": 62
+                },
+                "locked": false,
+                "name": "PC2",
+                "node_id": "07894851-2d72-4f3a-8993-d09071b2ae9d",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": 248,
+                "y": 201,
+                "z": 1
+            }
+        ]
+    },
+    "type": "topology",
+    "variables": null,
+    "version": "2.2.63",
+    "zoom": 100
+}

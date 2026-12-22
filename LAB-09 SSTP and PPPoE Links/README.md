@@ -5,8 +5,6 @@
 **Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 3: SSTP with a private CA and certificate verification, PPPoE as a router-to-router link, MTU and MSS, tunnel failover with distance
 
-<!-- Add Topology.png from GNS3 after the lab run -->
-
 ## 📝 Plain summary
 
 **SSTP** hides a VPN inside the same kind of encrypted connection a web browser uses (TLS on port 443), so it passes most firewalls. To be safe, the branch must check it is really talking to the head office: this lab creates a small certificate authority on HQ and makes BRANCH verify HQ's certificate. Then a direct cable between the offices is turned into a **PPPoE** link, like a leased line from a provider, and becomes the main path with SSTP as backup.
@@ -20,13 +18,11 @@
 
 ## 🗺️ Topology
 
-LAB-07/08 network plus one direct cable HQ `ether4` ↔ BRANCH `ether4` (remove PC3 and PC4 from LAB-07).
+LAB-07/08 network plus one direct cable HQ `ether4` ↔ BRANCH `ether4` (PC3 and PC4 from LAB-07 are gone).
 
-```text
-  PC1 -- CHR-HQ ether2 ----- CHR-ISP ----- ether2 CHR-BRANCH -- PC2
-           |        ===== SSTP 10.20.20.0 (TCP 443) =====    |
-         ether4 ========= PPPoE 10.20.30.0 ============== ether4
-```
+![LAB-09 GNS3 topology: CHR-HQ and CHR-BRANCH connect through CHR-ISP and also directly, ether4 to ether4](<Topology.png>)
+
+SSTP (TCP 443) runs across CHR-ISP and uses `10.20.20.0`. PPPoE runs on the direct `ether4` cable and uses `10.20.30.0`.
 
 ### Addressing
 
@@ -73,7 +69,7 @@ Two routes to the same LAN with distances 1 and 2 work like LAB-01's floating ro
 
 > Steps and expected results are `traced`: written from the RouterOS 7 manual, not yet run.
 
-**You need:** the LAB-08 setup (profile `S2S-PROFILE`, user `branch`), the extra `ether4` cable, WinBox to move one file between routers.
+**You need:** the LAB-08 setup (profile `S2S-PROFILE`, user `branch`), the GNS3 canvas [`GNS3/LAB-09-MTCRE/LAB-09-MTCRE.gns3`](../GNS3/LAB-09-MTCRE/LAB-09-MTCRE.gns3), which already has the extra `ether4` cable, and WinBox to move one file between routers.
 
 1. Disable the LAB-08 L2TP client and server. Apply section 1 on HQ.
    ✅ `/certificate print` shows `LAB-CA` with `KAT` and `HQ-SSTP` with `KI` or `K`.
@@ -248,7 +244,7 @@ To be written after the lab run.
 
 | File | Content |
 |---|---|
-| `Topology.png` | GNS3 topology (after the run) |
+| `Topology.png` | GNS3 topology |
 | `LAB-09-HQ.rsc`, `LAB-09-BRANCH.rsc` | Router exports, secrets removed (after the run) |
 
 ## ⬅️ Back to index

@@ -335,15 +335,13 @@ After that, PPP runs as usual: link rules (LCP), login (CHAP), addresses (IPCP).
    |---|---|---|
    | ![BRANCH ping to 10.20.30.1: 5 of 5 received](<BRANCH - Ping HQ over PPPoE.png>) | ![BRANCH ping with 1492 bytes and Dont Fragment: 5 of 5 received](<BRANCH - Ping 1492 Bytes.png>) | ![BRANCH ping with 1493 bytes and Dont Fragment: packet too large and cannot be fragmented](<BRANCH - Ping 1493 Bytes.png>) |
 
-   ✅ With the filter `icmp`, the same capture shows these pings in clear, which never happened with SSTP:
+   ✅ With the filter `icmp`, the same capture shows these pings in clear, which never happened with SSTP. A normal ping is 78 bytes on the cable: 56 of ping, 2 of PPP, 6 of PPPoE and 14 of Ethernet.
 
-   ```text
-   No.  Length  Source      Destination  Info
-   353  78      10.20.30.2  10.20.30.1   Echo (ping) request, ttl=255
-   354  78      10.20.30.1  10.20.30.2   Echo (ping) reply,   ttl=64
-   ```
+   ![Wireshark, filter icmp: readable pings between 10.20.30.2 and 10.20.30.1, 78 bytes each](<Wireshark - PPPoE Ping.png>)
 
-   The sizes add up: 56 bytes of ping, 2 of PPP, 6 of PPPoE and 14 of Ethernet make 78.
+   ✅ The 1492-byte ping is 1514 bytes on the cable: 1492 plus the same 22. That is a full Ethernet frame (1500 plus the 14-byte header), so not one byte more fits.
+
+   ![Wireshark, filter icmp: pings of 1492 bytes between 10.20.30.2 and 10.20.30.1, 1514 bytes each on the cable](<Wireshark - PPPoE Ping 1492 Bytes.png>)
 
 ### Part D: main path, backup path, and a wrong certificate name
 
@@ -510,7 +508,7 @@ Recorded on 2026-12-25.
 | Part B: SSTP with verification | Connects | ✅ `R` after dialling again |
 | Part C: PPPoE session | Up, MTU 1492 | ✅ MTU and MRU 1492, `10.20.30.2` ↔ `10.20.30.1` |
 | Part C: largest packet | 1492 passes, 1493 fails | ✅ 5/5; then `packet too large and cannot be fragmented` |
-| Part C: Wireshark | Discovery, then readable PPP | ✅ PADI, PADO, PADR, PADS; pings readable, 78 bytes each |
+| Part C: Wireshark | Discovery, then readable PPP | ✅ PADI, PADO, PADR, PADS; pings readable, 78 bytes each, 1514 for the 1492-byte ping |
 | Part D: both links up | Traffic over PPPoE | ✅ PPPoE `AS` on both routers; trace hop 2 `10.20.30.2` |
 | Part D: PPPoE down | Traffic over SSTP | ✅ SSTP `AS`; trace hop 2 `10.20.20.2` |
 | Part D: PPPoE back | Traffic returns to PPPoE | ✅ Trace hop 2 `10.20.30.2`, no route edits |

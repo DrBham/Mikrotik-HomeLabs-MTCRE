@@ -5,8 +5,6 @@
 **Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 3: VLAN and its usage, VLAN and managed switch (bridge VLAN filtering), inter-VLAN routing, QinQ implementation
 
-<!-- Add Topology.png from GNS3 after the lab run -->
-
 ## 📝 Plain summary
 
 A **VLAN** splits one physical switch into several separate networks; a small tag in each frame says which network it belongs to. Part A builds an office with two VLANs on one switch and one router that routes between them over a single cable. Part B plays a provider: it carries a customer's VLANs between two sites by adding its own outer tag, so the customer's tags pass through untouched. That double tagging is **QinQ**.
@@ -20,20 +18,15 @@ A **VLAN** splits one physical switch into several separate networks; a small ta
 
 ## 🗺️ Topology
 
-Part A and part B are two separate GNS3 projects.
+Part A and part B are two separate GNS3 projects. No cable connects them.
 
-```text
-Part A                                   Part B
-                CHR-R1                   CHR-CE-A               CHR-CE-B
-                ether2 (trunk 10,20)     ether2 (vlan10, vlan20)  ether2
-                   |                        |                      |
-                ether2                   ether2                  ether2
-                CHR-SW                   CHR-PE1 ether3 ====== ether3 CHR-PE2
-       ether3   ether4   ether5                  S-VLAN 100 (0x88a8)
-         |        |        |
-        PC1      PC2      PC3
-     VLAN 10  VLAN 20  VLAN 10
-```
+**Part A, VLAN and managed switch:** CHR-R1 `ether2` is a trunk to CHR-SW, and each PC has an access port.
+
+![LAB-10 part A GNS3 topology: CHR-R1 connects to CHR-SW over a trunk, and CHR-SW connects to PC1 and PC3 in VLAN 10 and PC2 in VLAN 20](<Topology - Part A.png>)
+
+**Part B, QinQ:** the PE1–PE2 link carries the customer's VLAN 10 and 20 inside service VLAN 100 (outer tag `0x88a8`).
+
+![LAB-10 part B GNS3 topology: CHR-CE-A, CHR-PE1, CHR-PE2 and CHR-CE-B in a chain, with service VLAN 100 between the two PE routers](<Topology - Part B.png>)
 
 ### Addressing
 
@@ -48,10 +41,10 @@ Part A                                   Part B
 | CHR-SW | `ether4` | Access VLAN 20 |
 | PC1 / PC3 | Ethernet | `192.168.110.10/24`, `192.168.110.30/24`, gateway `.1` |
 | PC2 | Ethernet | `192.168.120.20/24`, gateway `.1` |
-| CHR-CE-A / CE-B | `ether1` | `192.168.56.111/24` / `192.168.56.112/24` |
+| CHR-CE-A / CE-B | `ether1` | `192.168.56.91/24` / `192.168.56.92/24` |
 | CHR-CE-A / CE-B | `vlan10` on `ether2` | `10.10.10.1/24` / `10.10.10.2/24` |
 | CHR-CE-A / CE-B | `vlan20` on `ether2` | `10.10.20.1/24` / `10.10.20.2/24` |
-| CHR-PE1 / PE2 | `ether1` | `192.168.56.113/24` / `192.168.56.114/24` |
+| CHR-PE1 / PE2 | `ether1` | `192.168.56.93/24` / `192.168.56.94/24` |
 | CHR-PE1 / PE2 | `svlan100` on `ether3` | Service VLAN 100, bridged with `ether2` |
 
 ## 📚 Theory
@@ -99,7 +92,7 @@ Each tag adds 4 bytes to the frame. The interface **L2 MTU** must allow 1500 + 4
 
 > Steps and expected results are `traced`: written from the RouterOS 7 manual, not yet run.
 
-**You need:** Part A: two CHR, three VPCS. Part B: four CHR. A Wireshark capture on the PE1–PE2 link.
+**You need:** Part A: two CHR, three VPCS, project [`GNS3/LAB-10-A-MTCRE/LAB-10-A-MTCRE.gns3`](../GNS3/LAB-10-A-MTCRE/LAB-10-A-MTCRE.gns3). Part B: four CHR, project [`GNS3/LAB-10-B-MTCRE/LAB-10-B-MTCRE.gns3`](../GNS3/LAB-10-B-MTCRE/LAB-10-B-MTCRE.gns3). Open one project at a time. A Wireshark capture on the PE1–PE2 link.
 
 1. Apply section 1 on CHR-SW.
    ✅ `/interface bridge vlan print` lists VLAN 10 (tagged `ether2`, untagged `ether3,ether5`) and VLAN 20 (tagged `ether2`, untagged `ether4`).
@@ -167,7 +160,7 @@ PC1> ping 192.168.120.20
 ```routeros
 # CHR-CE-A (CE-B the same with .2 addresses and its own name)
 /system identity set name=CHR-CE-A
-/ip address add address=192.168.56.111/24 interface=ether1
+/ip address add address=192.168.56.91/24 interface=ether1
 /interface vlan add name=vlan10 interface=ether2 vlan-id=10
 /interface vlan add name=vlan20 interface=ether2 vlan-id=20
 /ip address add address=10.10.10.1/24 interface=vlan10
@@ -175,7 +168,7 @@ PC1> ping 192.168.120.20
 
 # CHR-PE1 (PE2 the same with its own name and management address)
 /system identity set name=CHR-PE1
-/ip address add address=192.168.56.113/24 interface=ether1
+/ip address add address=192.168.56.93/24 interface=ether1
 /interface vlan add name=svlan100 interface=ether3 vlan-id=100 use-service-tag=yes
 /interface bridge add name=br-cust100
 /interface bridge port add bridge=br-cust100 interface=ether2 comment=CUSTOMER
@@ -248,7 +241,8 @@ To be written after the lab run.
 
 | File | Content |
 |---|---|
-| `Topology.png` | GNS3 topology (after the run) |
+| `Topology - Part A.png` | GNS3 topology of part A |
+| `Topology - Part B.png` | GNS3 topology of part B |
 | `LAB-10-SW.rsc`, `LAB-10-R1.rsc`, `LAB-10-PE1.rsc`, `LAB-10-CE-A.rsc` | Router exports (after the run) |
 
 ## ⬅️ Back to index

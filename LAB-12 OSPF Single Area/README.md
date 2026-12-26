@@ -5,8 +5,6 @@
 **Status:** Planned · **Platform:** GNS3 2.2.61, MikroTik CHR RouterOS 7.23.8, VPCS, WinBox, Wireshark · **Evidence:** traced (commands written from the RouterOS 7 manual, not run yet)
 **Skills:** MTCRE Module 4: what OSPF is, Hello protocol, neighbor states, DR and BDR election, LSA types 1 and 2, interface cost and types (broadcast, ptp), SPF calculation, passive interfaces
 
-<!-- Add Topology.png from GNS3 after the lab run -->
-
 ## 📝 Plain summary
 
 With static routes, every new network means editing every router. **OSPF** lets routers tell each other which networks they have, so each one works out the best path by itself and adapts when a link fails. This lab puts four routers on one shared switch plus one direct cable, turns OSPF on, and watches them meet, choose a leader for the shared switch, and fill their routing tables.
@@ -20,23 +18,18 @@ With static routes, every new network means editing every router. **OSPF** lets 
 
 ## 🗺️ Topology
 
-```text
-   PC1                                               PC4
-    |                                                 |
-  ether4                                            ether4
-  CHR-R1 ether3 ===== ptp 10.0.12.0/30 ===== ether3 CHR-R2      CHR-R3      CHR-R4
-  ether2                                    ether2              ether2      ether2
-    |________________________ Switch (broadcast) 10.0.0.0/24 ______|___________|
-```
+CHR-R1 to CHR-R4 share one broadcast segment on the switch SW1. CHR-R1 and CHR-R2 also have a direct `ptp` link, and every router has its own LAN with one PC.
+
+![LAB-12 GNS3 topology: CHR-R1 to CHR-R4 connect to switch SW1, CHR-R1 and CHR-R2 also connect directly on ether3, and each router has one PC on ether4](<Topology.png>)
 
 ### Addressing
 
 | Router | Router ID / `loopback` | `ether2` (switch) | `ether3` | `ether4` LAN | Management `ether1` |
 |---|---|---|---|---|---|
-| CHR-R1 | `10.255.255.1/32` | `10.0.0.1/24` | `10.0.12.1/30` to R2 | `192.168.1.1/24` (PC1 `.10`) | `192.168.56.101` |
-| CHR-R2 | `10.255.255.2/32` | `10.0.0.2/24` | `10.0.12.2/30` to R1 | `192.168.2.1/24` | `192.168.56.102` |
-| CHR-R3 | `10.255.255.3/32` | `10.0.0.3/24` | | `192.168.3.1/24` | `192.168.56.103` |
-| CHR-R4 | `10.255.255.4/32` | `10.0.0.4/24` | | `192.168.4.1/24` (PC4 `.10`) | `192.168.56.104` |
+| CHR-R1 | `10.255.255.1/32` | `10.0.0.1/24` | `10.0.12.1/30` to R2 | `192.168.1.1/24` (PC1 `.10`) | `192.168.56.81` |
+| CHR-R2 | `10.255.255.2/32` | `10.0.0.2/24` | `10.0.12.2/30` to R1 | `192.168.2.1/24` (PC2 `.10`) | `192.168.56.82` |
+| CHR-R3 | `10.255.255.3/32` | `10.0.0.3/24` | | `192.168.3.1/24` (PC3 `.10`) | `192.168.56.83` |
+| CHR-R4 | `10.255.255.4/32` | `10.0.0.4/24` | | `192.168.4.1/24` (PC4 `.10`) | `192.168.56.84` |
 
 Management (`ether1`) is **not** in OSPF.
 
@@ -97,7 +90,7 @@ v6 used `/routing ospf network` to enable OSPF by subnet. v7 uses `/routing ospf
 
 > Steps and expected results are `traced`: written from the RouterOS 7 manual, not yet run.
 
-**You need:** four CHR routers, a GNS3 switch, PC1 and PC4, the management Cloud.
+**You need:** the GNS3 project [`GNS3/LAB-12-MTCRE/LAB-12-MTCRE.gns3`](../GNS3/LAB-12-MTCRE/LAB-12-MTCRE.gns3) with four CHR routers, a GNS3 switch and PC1 to PC4. The routers use the VirtualBox VMs `OSPF-R1` to `OSPF-R4`, and `ether1` is attached to the host-only network for management.
 
 1. Apply section 1 on all routers (addresses), then section 2 (OSPF) **with R4 last**.
    ✅ `/routing ospf neighbor print` on R1 shows R2 (`ptp`), R3, R4 with state `Full`, and R2 on the switch as `2-Way`.
@@ -123,7 +116,7 @@ v6 used `/routing ospf network` to enable OSPF by subnet. v7 uses `/routing ospf
 ```routeros
 /system identity set name=CHR-R1
 /interface bridge add name=loopback
-/ip address add address=192.168.56.101/24 interface=ether1 comment=MGMT
+/ip address add address=192.168.56.81/24 interface=ether1 comment=MGMT
 /ip address add address=10.255.255.1/32 interface=loopback
 /ip address add address=10.0.0.1/24 interface=ether2 comment=SWITCH
 /ip address add address=10.0.12.1/30 interface=ether3 comment=PTP-R2
@@ -235,7 +228,7 @@ To be written after the lab run.
 
 | File | Content |
 |---|---|
-| `Topology.png` | GNS3 topology (after the run) |
+| `Topology.png` | GNS3 topology |
 | `LAB-12-R1.rsc` … `LAB-12-R4.rsc` | Router exports (after the run) |
 
 ## ⬅️ Back to index
